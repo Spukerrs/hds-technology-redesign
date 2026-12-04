@@ -5,7 +5,7 @@ import TechnicalBlueprint from '@/components/services/TechnicalBlueprint.astro';
 import OptimizedPicture from '@/components/ui/OptimizedPicture.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
-import { extractSlug, getLocalizedPath, useTranslations } from '@/i18n/utils';
+import { extractSlug, formatSeoTitle, getLocalizedPath, useTranslations } from '@/i18n/utils';
 import type { Locale } from '@/i18n/ui';
 
 export async function getStaticPaths() {
@@ -70,14 +70,25 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 3, name: entry.data.shortTitle, item: `${siteUrl}${canonicalPath}` },
   ],
 };
+
+const diagramAltPrefix: Record<Locale, string> = {
+  es: 'Diagrama técnico de',
+  en: 'Technical diagram for',
+  pt: 'Diagrama técnico de',
+};
+const serviceImagePath = `/images/services/${entry.data.diagram}.webp`;
 ---
 
 <BaseLayout
-  title={`${entry.data.title} | HDS Technology S.R.L.`}
+  title={formatSeoTitle(entry.data.title, entry.data.shortTitle)}
   description={entry.data.summary}
   lang={lang}
   canonicalPath={canonicalPath}
   alternates={alternates}
+  ogImage={serviceImagePath}
+  ogImageAlt={entry.data.title}
+  ogImageWidth={640}
+  ogImageHeight={360}
   extraSchemas={[serviceSchema, breadcrumbSchema]}
 >
   <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-14 sm:py-16 dark:border-[#27272A] dark:bg-[#111116]">
@@ -131,7 +142,7 @@ const breadcrumbSchema = {
           </figure>
           <TechnicalBlueprint
             diagram={entry.data.diagram}
-            alt={`Diagrama técnico de ${entry.data.title}`}
+            alt={`${diagramAltPrefix[lang]} ${entry.data.title}`}
             caption={`SCHEMATIC // ${entry.data.code}`}
           />
         </div>

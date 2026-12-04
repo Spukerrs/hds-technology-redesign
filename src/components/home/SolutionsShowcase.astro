@@ -34,6 +34,23 @@ const checksByLocale: Record<Locale, string[]> = {
 };
 
 const checks = checksByLocale[lang];
+
+const altTextByLocale: Record<Locale, { integral: string; render3d: string }> = {
+  es: {
+    integral: 'Ingenieros de HDS Technology en celda robotizada industrial Comau',
+    render3d: 'Render 3D soluciones tecnológicas HDS',
+  },
+  en: {
+    integral: 'HDS Technology engineers operating a Comau industrial robotic cell',
+    render3d: '3D render of HDS Technology industrial engineering solutions',
+  },
+  pt: {
+    integral: 'Engenheiros da HDS Technology em célula robotizada industrial Comau',
+    render3d: 'Render 3D de soluções tecnológicas HDS',
+  },
+};
+
+const altText = altTextByLocale[lang];
 ---
 
 <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20 dark:border-[#27272A] dark:bg-[#111116]">
@@ -85,7 +102,7 @@ const checks = checksByLocale[lang];
             <div class="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white dark:border-[#27272A] dark:bg-[#18181F]">
               <OptimizedPicture
                 basePath="/images/home/enfoque-integral"
-                alt="Ingenieros de HDS Technology en celda robotizada industrial Comau"
+                alt={altText.integral}
                 width={768}
                 height={432}
                 imgClass="aspect-video w-full h-auto object-cover"
@@ -97,7 +114,7 @@ const checks = checksByLocale[lang];
               <div class="h-16 w-20 shrink-0 overflow-hidden rounded-md border border-[#E2E8F0] dark:border-[#3F3F46]">
                 <OptimizedPicture
                   basePath="/images/home/soluciones-3d"
-                  alt="Render 3D soluciones tecnológicas HDS"
+                  alt={altText.render3d}
                   width={640}
                   height={480}
                   imgClass="h-full w-full object-cover"

@@ -14,6 +14,10 @@ interface Props {
   alternates: AlternateLink[];
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   extraSchemas?: Array<Record<string, unknown>>;
 }
 
@@ -44,6 +48,10 @@ const t = useTranslations(props.lang);
       alternates={props.alternates}
       noindex={props.noindex}
       ogType={props.ogType}
+      ogImage={props.ogImage}
+      ogImageAlt={props.ogImageAlt}
+      ogImageWidth={props.ogImageWidth}
+      ogImageHeight={props.ogImageHeight}
       extraSchemas={props.extraSchemas}
     />
   </head>

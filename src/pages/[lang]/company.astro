@@ -32,6 +32,26 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 2, name: t.nav.company, item: `${siteUrl}${canonicalPath}` },
   ],
 };
+
+const companyAltsByLocale: Record<Locale, { team: string; plans: string; fleet: string }> = {
+  es: {
+    team: 'Equipo multidisciplinario de HDS Technology S.R.L. en planta industrial de Córdoba',
+    plans: 'Ingenieros de HDS Technology revisando planos de fabricación y montaje',
+    fleet: 'Flota operativa de asistencia técnica e instalaciones industriales HDS Technology',
+  },
+  en: {
+    team: 'HDS Technology S.R.L. multidisciplinary engineering team at Córdoba industrial plant',
+    plans: 'HDS Technology engineers reviewing fabrication and installation drawings',
+    fleet: 'HDS Technology technical support and industrial installation service fleet',
+  },
+  pt: {
+    team: 'Equipe multidisciplinar da HDS Technology S.R.L. em planta industrial de Córdoba',
+    plans: 'Engenheiros da HDS Technology revisando desenhos de fabricação e montagem',
+    fleet: 'Frota operacional de assistência técnica e instalações industriais HDS Technology',
+  },
+};
+
+const companyAlts = companyAltsByLocale[lang];
 ---
 
 <BaseLayout
@@ -40,6 +60,10 @@ const breadcrumbSchema = {
   lang={lang}
   canonicalPath={canonicalPath}
   alternates={alternates}
+  ogImage="/images/company/team-plant.webp"
+  ogImageAlt={companyAlts.team}
+  ogImageWidth={768}
+  ogImageHeight={512}
   extraSchemas={[breadcrumbSchema]}
 >
   <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20 dark:border-[#27272A] dark:bg-[#111116]">
@@ -64,7 +88,7 @@ const breadcrumbSchema = {
           <figure class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm dark:border-[#27272A] dark:bg-[#09090B]">
             <OptimizedPicture
               basePath="/images/company/team-plant"
-              alt="Equipo multidisciplinario de HDS Technology S.R.L. en planta industrial de Córdoba"
+              alt={companyAlts.team}
               width={768}
               height={512}
               priority={true}
@@ -128,7 +152,7 @@ const breadcrumbSchema = {
           <figure class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs dark:border-[#27272A] dark:bg-[#09090B]">
             <OptimizedPicture
               basePath="/images/company/engineers-plans"
-              alt="Ingenieros de HDS Technology revisando planos de fabricación y montaje"
+              alt={companyAlts.plans}
               width={768}
               height={512}
               imgClass="aspect-[3/2] w-full h-auto object-cover"
@@ -137,7 +161,7 @@ const breadcrumbSchema = {
           <figure class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs dark:border-[#27272A] dark:bg-[#09090B]">
             <OptimizedPicture
               basePath="/images/company/service-fleet"
-              alt="Flota operativa de asistencia técnica e instalaciones industriales HDS Technology"
+              alt={companyAlts.fleet}
               width={768}
               height={512}
               imgClass="aspect-[3/2] w-full h-auto object-cover"

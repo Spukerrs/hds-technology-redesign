@@ -10,7 +10,20 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const heroSplitCopy: Record<Locale, { pill1: string; pill2: string; pill3: string; titleLead: string; titleAccent: string; micro: string }> = {
+const heroSplitCopy: Record<
+  Locale,
+  {
+    pill1: string;
+    pill2: string;
+    pill3: string;
+    titleLead: string;
+    titleAccent: string;
+    micro: string;
+    posterAlt: string;
+    captionLabel: string;
+    transcript: string;
+  }
+> = {
   es: {
     pill1: 'Desde el año 2000',
     pill2: '25+ años en Córdoba & LATAM',
@@ -18,6 +31,10 @@ const heroSplitCopy: Record<Locale, { pill1: string; pill2: string; pill3: strin
     titleLead: 'Impulsamos la Industria 5.0',
     titleAccent: 'integrando IA y talento humano',
     micro: 'Córdoba, Argentina · Expansión Paraguay, China e India · 40+ Aliados estratégicos',
+    posterAlt: 'Montaje e integración de línea automatizada automotriz por HDS Technology',
+    captionLabel: 'Español',
+    transcript:
+      'Video en planta automotriz de Córdoba: secuencia de montaje de estructuras metálicas, logística interna con carros porta-piezas y puesta en marcha de celdas robotizadas Comau con tableros PLC por HDS Technology S.R.L.',
   },
   en: {
     pill1: 'Founded in 2000',
@@ -26,6 +43,10 @@ const heroSplitCopy: Record<Locale, { pill1: string; pill2: string; pill3: strin
     titleLead: 'Driving Industry 5.0',
     titleAccent: 'with AI and human engineering',
     micro: 'Córdoba, Argentina · Operations in Paraguay, China & India · 40+ Strategic allies',
+    posterAlt: 'Automotive automated assembly line integration and commissioning by HDS Technology',
+    captionLabel: 'English',
+    transcript:
+      'Plant commissioning video in Córdoba: time-lapse of structural installation, internal part-carrier logistics, and Comau robotic welding cells with PLC control cabinets integrated by HDS Technology S.R.L.',
   },
   pt: {
     pill1: 'Desde o ano 2000',
@@ -34,6 +55,10 @@ const heroSplitCopy: Record<Locale, { pill1: string; pill2: string; pill3: strin
     titleLead: 'Impulsionamos a Indústria 5.0',
     titleAccent: 'unindo IA e talento humano',
     micro: 'Córdoba, Argentina · Expansão Paraguai, China e Índia · 40+ Aliados estratégicos',
+    posterAlt: 'Montagem e integração de linha automatizada automotiva pela HDS Technology',
+    captionLabel: 'Português',
+    transcript:
+      'Vídeo em planta automotiva de Córdoba: sequência de montagem estrutural, logística interna com carros porta-peças e comissionamento de células robotizadas Comau com painéis CLP pela HDS Technology S.R.L.',
   },
 };
 
@@ -108,7 +133,14 @@ const h = heroSplitCopy[lang];
           </div>
 
           <!-- Video / Poster viewport -->
-          <div id="hds-hero-media" class="relative aspect-video w-full overflow-hidden bg-[#0F172A]">
+          <div
+            id="hds-hero-media"
+            data-lang={lang}
+            data-vtt={`/video/hds-hero.${lang}.vtt`}
+            data-caption-label={h.captionLabel}
+            aria-describedby="hds-hero-transcript"
+            class="relative aspect-video w-full overflow-hidden bg-[#0F172A]"
+          >
             <picture class="block h-full w-full">
               <source media="(max-width: 767px)" srcset="/images/hero/hero-poster-sm.avif" type="image/avif" />
               <source media="(max-width: 767px)" srcset="/images/hero/hero-poster-sm.webp" type="image/webp" />
@@ -116,7 +148,7 @@ const h = heroSplitCopy[lang];
               <source srcset="/images/hero/hero-poster.webp" type="image/webp" />
               <img
                 src="/images/hero/hero-poster.webp"
-                alt="Montaje e integración de línea automatizada automotriz por HDS Technology"
+                alt={h.posterAlt}
                 width="1280"
                 height="720"
                 loading="eager"
@@ -125,6 +157,7 @@ const h = heroSplitCopy[lang];
                 class="h-full w-full object-cover"
               />
             </picture>
+            <p id="hds-hero-transcript" class="sr-only">{h.transcript}</p>
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F172A]/85 to-transparent"></div>
             <div class="pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-white/90">
               <span class="rounded bg-[#0F172A]/80 px-2.5 py-1 backdrop-blur-xs">
@@ -160,9 +193,11 @@ const h = heroSplitCopy[lang];
       video.loop = true;
       video.playsInline = true;
       video.preload = 'none';
+      video.poster = '/images/hero/hero-poster.webp';
       video.setAttribute('muted', '');
       video.setAttribute('playsinline', '');
       video.setAttribute('aria-hidden', 'true');
+      video.setAttribute('aria-describedby', 'hds-hero-transcript');
       video.className = 'absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700';
 
       const srcWebm = document.createElement('source');
@@ -173,8 +208,16 @@ const h = heroSplitCopy[lang];
       srcMp4.src = '/video/hds-hero.mp4';
       srcMp4.type = 'video/mp4';
 
+      const track = document.createElement('track');
+      track.kind = 'captions';
+      track.srclang = container.dataset.lang || 'es';
+      track.src = container.dataset.vtt || '/video/hds-hero.es.vtt';
+      track.label = container.dataset.captionLabel || 'Español';
+      track.default = true;
+
       video.appendChild(srcWebm);
       video.appendChild(srcMp4);
+      video.appendChild(track);
 
       const picture = container.querySelector('picture');
       if (picture && picture.parentNode) {

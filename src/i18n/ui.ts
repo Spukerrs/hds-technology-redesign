@@ -210,7 +210,7 @@ export const ui: Record<Locale, {
       capabilities: 'Ingeniería',
     },
     home: {
-      seoTitle: 'HDS Technology S.R.L. | Ingeniería Industrial, Robótica y Automatización 5.0',
+      seoTitle: 'HDS Technology | Ingeniería Industrial y Robótica 5.0',
       seoDescription: 'Más de 25 años integrando robótica, programación de PLC, metrología dimensional, intralogística y montajes industriales en Córdoba y Latinoamérica.',
       eyebrow: 'Córdoba, Argentina · Expansión Latinoamérica · Desde 2000',
       heroTitle: 'Impulsamos la Industria 5.0 integrando inteligencia artificial y talento humano',
@@ -273,7 +273,7 @@ export const ui: Record<Locale, {
       ctaBannerButton: 'Enviar consulta técnica',
     },
     company: {
-      seoTitle: 'Empresa | HDS Technology S.R.L. — Ingeniería desde el año 2000',
+      seoTitle: 'Empresa | HDS Technology — Ingeniería desde 2000',
       seoDescription: 'Conozca la historia, valores y red de más de 40 aliados estratégicos de HDS Technology S.R.L. en Córdoba, Paraguay, China e India.',
       eyebrow: 'Trayectoria Corporativa',
       title: 'Solidez técnica y expansión internacional sin fronteras',
@@ -299,8 +299,8 @@ export const ui: Record<Locale, {
       ],
     },
     servicesPage: {
-      seoTitle: 'Servicios de Ingeniería Industrial (10 Áreas) | HDS Technology S.R.L.',
-      seoDescription: 'Catálogo completo de los 10 servicios de HDS Technology: Metrología, Seguridad e Higiene, Logística, Instalaciones, Diseño CAD, Automatismo, Mecánica, PLC, Robótica y Redes Fluke.',
+      seoTitle: 'Servicios de Ingeniería Industrial | HDS Technology',
+      seoDescription: '10 servicios de ingeniería: Metrología, Seguridad EHS, Logística, Instalaciones, Diseño CAD, Automatismo, Mecánica, PLC, Robótica y Redes Fluke.',
       eyebrow: 'Catálogo Técnico Completo',
       title: '10 disciplinas integradas para todo el ciclo productivo',
       subtitle: 'Desde obras civiles y acometidas de planta hasta programación offline de robots, migración de PLC y certificación Fluke Networks.',
@@ -314,7 +314,7 @@ export const ui: Record<Locale, {
       safetySubservicesTitle: 'Alcance detallado en Seguridad e Higiene Industrial',
     },
     portfolioPage: {
-      seoTitle: 'Casos de Estudio y Arquitecturas | HDS Technology S.R.L.',
+      seoTitle: 'Casos de Estudio y Arquitecturas | HDS Technology',
       seoDescription: 'Arquitecturas técnicas simuladas de robótica automotriz, migración PLC, metrología dimensional e intralogística AGV/AMR.',
       eyebrow: 'Portfolio Técnico',
       title: 'Arquitecturas y casos de estudio de ingeniería',
@@ -328,7 +328,7 @@ export const ui: Record<Locale, {
       backToPortfolio: 'Ver todos los casos de estudio',
     },
     newsPage: {
-      seoTitle: 'Novedades Técnicas y Blog Industrial | HDS Technology S.R.L.',
+      seoTitle: 'Novedades Técnicas e Industria 5.0 | HDS Technology',
       seoDescription: 'Artículos técnicos sobre almacenes inteligentes, metrología portátil con brazos Romer/Hexagon, y migraciones de PLC hacia la Industria 5.0.',
       eyebrow: 'Centro de Conocimiento',
       title: 'Novedades técnicas e Industria 5.0',
@@ -339,7 +339,7 @@ export const ui: Record<Locale, {
       readTimeSuffix: 'min de lectura',
     },
     contactPage: {
-      seoTitle: 'Contacto Técnico | HDS Technology S.R.L. — Córdoba, Argentina',
+      seoTitle: 'Contacto Técnico | HDS Technology — Córdoba',
       seoDescription: 'Comuníquese con el equipo de ingeniería de HDS Technology S.R.L. en Córdoba (+54 351 540 7482 / info@hds.cx) para proyectos industriales.',
       eyebrow: 'Mesa de Ingeniería',
       title: 'Envíenos su consulta técnica',
@@ -404,7 +404,7 @@ export const ui: Record<Locale, {
       capabilities: 'Engineering',
     },
     home: {
-      seoTitle: 'HDS Technology S.R.L. | Industrial Engineering, Robotics & Industry 5.0',
+      seoTitle: 'HDS Technology | Industrial Engineering & Robotics 5.0',
       seoDescription: 'Over 25 years integrating industrial robotics, PLC migrations, 3D metrology, smart intralogistics, and plant installations across Latin America.',
       eyebrow: 'Córdoba, Argentina · Latin America Expansion · Since 2000',
       heroTitle: 'Driving Industry 5.0 by integrating artificial intelligence and human talent',
@@ -467,7 +467,7 @@ export const ui: Record<Locale, {
       ctaBannerButton: 'Submit technical inquiry',
     },
     company: {
-      seoTitle: 'Company | HDS Technology S.R.L. — Engineering Excellence Since 2000',
+      seoTitle: 'Company | HDS Technology — Engineering Since 2000',
       seoDescription: 'Discover HDS Technology S.R.L., founded in Córdoba in 2000, expanding across Paraguay and Asia with 40+ strategic engineering partners.',
       eyebrow: 'Corporate Profile',
       title: 'Technical solidity and cross-border expansion',
@@ -493,8 +493,8 @@ export const ui: Record<Locale, {
       ],
     },
     servicesPage: {
-      seoTitle: 'Industrial Engineering Services (10 Areas) | HDS Technology S.R.L.',
-      seoDescription: 'Complete 10-service catalog: Metrology, EHS, Intralogistics, Industrial Installations, CAD Simulation, Automation, Mechanical Builds, PLC, Robotics, and Fluke Networks.',
+      seoTitle: 'Industrial Engineering Services | HDS Technology',
+      seoDescription: '10 engineering disciplines: Metrology, EHS, Intralogistics, Plant Installations, CAD Simulation, Automation, Mechanical Builds, PLC, Robotics & Fluke.',
       eyebrow: 'Full Technical Catalog',
       title: '10 integrated engineering disciplines across the plant lifecycle',
       subtitle: 'From civil works and utility hookups to offline robot programming, PLC migrations, and Fluke Networks certification.',
@@ -508,7 +508,7 @@ export const ui: Record<Locale, {
       safetySubservicesTitle: 'Detailed scope in Industrial Health & Safety',
     },
     portfolioPage: {
-      seoTitle: 'Technical Case Studies & Architectures | HDS Technology S.R.L.',
+      seoTitle: 'Case Studies & Architectures | HDS Technology',
       seoDescription: 'Representative industrial case studies covering automotive robotic welding cells, PLC migrations, 3D metrology, and AGV/AMR smart warehouses.',
       eyebrow: 'Technical Portfolio',
       title: 'Engineering architectures & case studies',
@@ -522,7 +522,7 @@ export const ui: Record<Locale, {
       backToPortfolio: 'View all case studies',
     },
     newsPage: {
-      seoTitle: 'Technical News & Industry 5.0 Briefs | HDS Technology S.R.L.',
+      seoTitle: 'Technical News & Industry 5.0 | HDS Technology',
       seoDescription: 'Engineering articles on smart intralogistics, portable Romer/Hexagon metrology, and Industry 5.0 PLC modernization.',
       eyebrow: 'Engineering Knowledge Base',
       title: 'Technical news & Industry 5.0',
@@ -533,7 +533,7 @@ export const ui: Record<Locale, {
       readTimeSuffix: 'min read',
     },
     contactPage: {
-      seoTitle: 'Technical Contact | HDS Technology S.R.L. — Córdoba, Argentina',
+      seoTitle: 'Technical Contact | HDS Technology — Córdoba',
       seoDescription: 'Contact HDS Technology S.R.L. engineering team in Córdoba (+54 351 540 7482 / info@hds.cx) for industrial automation and metrology projects.',
       eyebrow: 'Engineering Desk',
       title: 'Send your technical inquiry',
@@ -598,7 +598,7 @@ export const ui: Record<Locale, {
       capabilities: 'Engenharia',
     },
     home: {
-      seoTitle: 'HDS Technology S.R.L. | Engenharia Industrial, Robótica e Indústria 5.0',
+      seoTitle: 'HDS Technology | Engenharia Industrial e Robótica 5.0',
       seoDescription: 'Mais de 25 anos integrando robótica, programação de CLP, metrologia dimensional, intralogística e montagens industriais na América Latina.',
       eyebrow: 'Córdoba, Argentina · Expansão América Latina · Desde 2000',
       heroTitle: 'Impulsionamos a Indústria 5.0 integrando inteligência artificial e talento humano',
@@ -661,7 +661,7 @@ export const ui: Record<Locale, {
       ctaBannerButton: 'Enviar consulta técnica',
     },
     company: {
-      seoTitle: 'Empresa | HDS Technology S.R.L. — Engenharia desde 2000',
+      seoTitle: 'Empresa | HDS Technology — Engenharia desde 2000',
       seoDescription: 'Conheça a história, os valores e a rede com mais de 40 aliados estratégicos da HDS Technology S.R.L. em Córdoba, Paraguai, China e Índia.',
       eyebrow: 'Trajetória Corporativa',
       title: 'Solidez técnica e expansão internacional sem fronteiras',
@@ -687,8 +687,8 @@ export const ui: Record<Locale, {
       ],
     },
     servicesPage: {
-      seoTitle: 'Serviços de Engenharia Industrial (10 Áreas) | HDS Technology S.R.L.',
-      seoDescription: 'Catálogo completo dos 10 serviços da HDS Technology: Metrologia, Segurança e Higiene, Logística, Instalações, Projeto CAD, Automação, Mecânica, CLP, Robótica e Redes Fluke.',
+      seoTitle: 'Serviços de Engenharia Industrial | HDS Technology',
+      seoDescription: '10 serviços de engenharia: Metrologia, Segurança EHS, Logística, Instalações, Projeto CAD, Automação, Mecânica, CLP, Robótica e Redes Fluke.',
       eyebrow: 'Catálogo Técnico Completo',
       title: '10 disciplinas integradas para todo o ciclo produtivo',
       subtitle: 'De obras civis e utilidades industriais até programação offline de robôs, migração de CLP e certificação Fluke Networks.',
@@ -702,7 +702,7 @@ export const ui: Record<Locale, {
       safetySubservicesTitle: 'Escopo detalhado em Segurança e Higiene Industrial',
     },
     portfolioPage: {
-      seoTitle: 'Estudos de Caso e Arquiteturas | HDS Technology S.R.L.',
+      seoTitle: 'Estudos de Caso e Arquiteturas | HDS Technology',
       seoDescription: 'Arquiteturas técnicas simuladas de robótica automotiva, migração de CLP, metrologia dimensional e intralogística AGV/AMR.',
       eyebrow: 'Portfólio Técnico',
       title: 'Arquiteturas e estudos de caso de engenharia',
@@ -716,7 +716,7 @@ export const ui: Record<Locale, {
       backToPortfolio: 'Ver todos os estudos de caso',
     },
     newsPage: {
-      seoTitle: 'Novidades Técnicas e Blog Industrial | HDS Technology S.R.L.',
+      seoTitle: 'Novidades Técnicas e Indústria 5.0 | HDS Technology',
       seoDescription: 'Artigos técnicos sobre armazéns inteligentes, metrologia portátil Romer/Hexagon e modernização de CLP na Indústria 5.0.',
       eyebrow: 'Centro de Conhecimento',
       title: 'Novidades técnicas e Indústria 5.0',
@@ -727,7 +727,7 @@ export const ui: Record<Locale, {
       readTimeSuffix: 'min de leitura',
     },
     contactPage: {
-      seoTitle: 'Contato Técnico | HDS Technology S.R.L. — Córdoba, Argentina',
+      seoTitle: 'Contato Técnico | HDS Technology — Córdoba',
       seoDescription: 'Entre em contato com a equipe de engenharia da HDS Technology S.R.L. em Córdoba (+54 351 540 7482 / info@hds.cx) para projetos industriais.',
       eyebrow: 'Mesa de Engenharia',
       title: 'Envie sua consulta técnica',

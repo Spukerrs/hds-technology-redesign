@@ -10,20 +10,52 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const pillarImages = [
-  {
-    basePath: '/images/home/pillar-cad',
-    alt: 'Ingeniero de HDS Technology realizando diseño y simulación CAD 3D en planta',
-  },
-  {
-    basePath: '/images/home/pillar-robotics',
-    alt: 'Celda robotizada multipunto para ensamblaje de carrocerías automotrices',
-  },
-  {
-    basePath: '/images/home/pillar-metrology',
-    alt: 'Especialista de HDS realizando metrología dimensional con brazo portátil Romer Absolute Arm',
-  },
-];
+const pillarImagesByLocale: Record<Locale, Array<{ basePath: string; alt: string }>> = {
+  es: [
+    {
+      basePath: '/images/home/pillar-cad',
+      alt: 'Ingeniero de HDS Technology realizando diseño y simulación CAD 3D en planta',
+    },
+    {
+      basePath: '/images/home/pillar-robotics',
+      alt: 'Celda robotizada multipunto para ensamblaje de carrocerías automotrices',
+    },
+    {
+      basePath: '/images/home/pillar-metrology',
+      alt: 'Especialista de HDS realizando metrología dimensional con brazo portátil Romer Absolute Arm',
+    },
+  ],
+  en: [
+    {
+      basePath: '/images/home/pillar-cad',
+      alt: 'HDS Technology engineer performing 3D CAD design and process simulation',
+    },
+    {
+      basePath: '/images/home/pillar-robotics',
+      alt: 'Multi-spot robotic welding cell for automotive body-in-white assembly',
+    },
+    {
+      basePath: '/images/home/pillar-metrology',
+      alt: 'HDS specialist performing dimensional metrology with portable Romer Absolute Arm',
+    },
+  ],
+  pt: [
+    {
+      basePath: '/images/home/pillar-cad',
+      alt: 'Engenheiro da HDS Technology realizando projeto e simulação CAD 3D em planta',
+    },
+    {
+      basePath: '/images/home/pillar-robotics',
+      alt: 'Célula robotizada multiponto para montagem de carrocerias automotivas',
+    },
+    {
+      basePath: '/images/home/pillar-metrology',
+      alt: 'Especialista da HDS realizando metrologia dimensional com braço portátil Romer Absolute Arm',
+    },
+  ],
+};
+
+const pillarImages = pillarImagesByLocale[lang];
 ---
 
 <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] pb-16 pt-2 sm:pb-20 dark:border-[#27272A] dark:bg-[#111116]">

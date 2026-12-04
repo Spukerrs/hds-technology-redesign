@@ -80,3 +80,43 @@ export function getNewsImageBasePath(translationKey: string): string {
       return '/images/news/plc-fluke-industria5';
   }
 }
+
+/**
+ * Formats a page title to remain under 60 characters (~580px SERP width)
+ * while preserving the HDS Technology brand suffix whenever possible.
+ */
+export function formatSeoTitle(primary: string, fallbackShort?: string, maxLen = 54): string {
+  const clean = primary.trim();
+  const fullBrand = `${clean} | HDS Technology`;
+  if (fullBrand.length <= maxLen) return fullBrand;
+
+  const shortBrand = `${clean} | HDS`;
+  if (shortBrand.length <= maxLen) return shortBrand;
+
+  if (fallbackShort) {
+    const shortWithFullBrand = `${fallbackShort.trim()} | HDS Technology`;
+    if (shortWithFullBrand.length <= maxLen) return shortWithFullBrand;
+
+    const shortWithShortBrand = `${fallbackShort.trim()} | HDS`;
+    if (shortWithShortBrand.length <= maxLen) return shortWithShortBrand;
+  }
+
+  const suffix = ' | HDS';
+  const budget = maxLen - suffix.length;
+  const sliced = clean.slice(0, budget);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = (lastSpace > budget * 0.5 ? sliced.slice(0, lastSpace) : sliced).replace(/[\s:,\-–—/]+$/, '');
+  return `${trimmed}${suffix}`;
+}
+
+/**
+ * Ensures meta descriptions stay within the ~160-character SERP snippet budget.
+ */
+export function formatSeoDescription(description: string, maxLen = 160): string {
+  const clean = description.trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = (lastSpace > maxLen * 0.6 ? sliced.slice(0, lastSpace) : sliced).replace(/[\s:,\-–—/;]+$/, '');
+  return `${trimmed}…`;
+}

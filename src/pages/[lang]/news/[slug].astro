@@ -7,6 +7,7 @@ import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import {
   extractSlug,
+  formatSeoTitle,
   getLocalizedPath,
   getNewsImageBasePath,
   useTranslations,
@@ -50,11 +51,19 @@ const alternates = [
   { lang: 'x-default' as const, href: getLocalizedPath('es', 'news', siblingMap.get('es') ?? slug) },
 ];
 
+const newsImagePath = `${getNewsImageBasePath(entry.data.translationKey)}.webp`;
+const diagramAltPrefix: Record<Locale, string> = {
+  es: 'Esquema técnico',
+  en: 'Technical schematic',
+  pt: 'Esquema técnico',
+};
+
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: entry.data.title,
   description: entry.data.summary,
+  image: [`${siteUrl}${newsImagePath}`],
   datePublished: entry.data.publishedAt,
   inLanguage: lang,
   author: {
@@ -84,12 +93,16 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout
-  title={`${entry.data.title} | HDS Technology S.R.L.`}
+  title={formatSeoTitle(entry.data.title)}
   description={entry.data.summary}
   lang={lang}
   canonicalPath={canonicalPath}
   alternates={alternates}
   ogType="article"
+  ogImage={newsImagePath}
+  ogImageAlt={entry.data.title}
+  ogImageWidth={768}
+  ogImageHeight={432}
   extraSchemas={[articleSchema, breadcrumbSchema]}
 >
   <article class="bg-white py-14 sm:py-16 dark:bg-[#09090B]">
@@ -131,7 +144,7 @@ const breadcrumbSchema = {
         </figure>
         <TechnicalBlueprint
           diagram={entry.data.diagram}
-          alt={`Esquema técnico: ${entry.data.title}`}
+          alt={`${diagramAltPrefix[lang]}: ${entry.data.title}`}
           caption={`SCHEMATIC // ${entry.data.category}`}
         />
       </div>

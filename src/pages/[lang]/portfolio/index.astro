@@ -14,6 +14,11 @@ const lang: Locale = getLocale(Astro.params.lang);
 const t = useTranslations(lang);
 const canonicalPath = getLocalizedPath(lang, 'portfolio');
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://hds.cx';
+const blueprintAltPrefix: Record<Locale, string> = {
+  es: 'Esquema técnico de arquitectura',
+  en: 'Technical architecture schematic',
+  pt: 'Esquema técnico de arquitetura',
+};
 
 const caseStudies = (await getCollection('case-studies', (e) => e.data.lang === lang))
   .sort((a, b) => a.data.order - b.data.order);
@@ -76,6 +81,7 @@ const breadcrumbSchema = {
               stack={cs.data.stack}
               href={getLocalizedPath(lang, 'portfolio', extractSlug(cs.id))}
               ctaLabel={t.home.exploreService}
+              blueprintAlt={`${blueprintAltPrefix[lang]}: ${cs.data.title}`}
             />
           ))
         }

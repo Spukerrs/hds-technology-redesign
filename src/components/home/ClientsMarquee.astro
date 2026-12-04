@@ -39,7 +39,7 @@ const secondHalf = clientPartners.slice(14);
                 <source srcset={`/images/clients/${client.slug}.webp`} type="image/webp" />
                 <img
                   src={`/images/clients/${client.slug}.webp`}
-                  alt={idx >= firstHalf.length ? '' : client.name}
+                  alt={`${client.name} — ${client.sector}`}
                   width="160"
                   height="90"
                   loading="lazy"
@@ -67,7 +67,7 @@ const secondHalf = clientPartners.slice(14);
                 <source srcset={`/images/clients/${client.slug}.webp`} type="image/webp" />
                 <img
                   src={`/images/clients/${client.slug}.webp`}
-                  alt={idx >= secondHalf.length ? '' : client.name}
+                  alt={`${client.name} — ${client.sector}`}
                   width="160"
                   height="90"
                   loading="lazy"

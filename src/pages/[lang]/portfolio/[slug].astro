@@ -5,7 +5,7 @@ import TechnicalBlueprint from '@/components/services/TechnicalBlueprint.astro';
 import ArchitectureMetrics from '@/components/portfolio/ArchitectureMetrics.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
-import { extractSlug, getLocalizedPath, useTranslations } from '@/i18n/utils';
+import { extractSlug, formatSeoTitle, getLocalizedPath, useTranslations } from '@/i18n/utils';
 import type { Locale } from '@/i18n/ui';
 
 export async function getStaticPaths() {
@@ -57,7 +57,7 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout
-  title={`${entry.data.title} | HDS Technology S.R.L.`}
+  title={formatSeoTitle(entry.data.title)}
   description={entry.data.summary}
   lang={lang}
   canonicalPath={canonicalPath}
