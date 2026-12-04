@@ -27,6 +27,10 @@ export interface NavTranslations {
   openMenu: string;
   closeMenu: string;
   servicesMenuLabel: string;
+  themeLabel: string;
+  themeLight: string;
+  themeDark: string;
+  themeSystem: string;
 }
 
 export const ui: Record<Locale, {
@@ -185,6 +189,10 @@ export const ui: Record<Locale, {
       openMenu: 'Abrir menú de navegación',
       closeMenu: 'Cerrar menú de navegación',
       servicesMenuLabel: 'Desplegar lista de los 10 servicios de ingeniería',
+      themeLabel: 'Selector de tema',
+      themeLight: 'Claro',
+      themeDark: 'Oscuro',
+      themeSystem: 'Sistema',
     },
     site: {
       brand: 'HDS Technology S.R.L.',
@@ -375,6 +383,10 @@ export const ui: Record<Locale, {
       openMenu: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
       servicesMenuLabel: 'Expand list of all 10 engineering services',
+      themeLabel: 'Theme selector',
+      themeLight: 'Light',
+      themeDark: 'Dark',
+      themeSystem: 'System',
     },
     site: {
       brand: 'HDS Technology S.R.L.',
@@ -565,6 +577,10 @@ export const ui: Record<Locale, {
       openMenu: 'Abrir menu de navegação',
       closeMenu: 'Fechar menu de navegação',
       servicesMenuLabel: 'Expandir lista dos 10 serviços de engenharia',
+      themeLabel: 'Seletor de tema',
+      themeLight: 'Claro',
+      themeDark: 'Escuro',
+      themeSystem: 'Sistema',
     },
     site: {
       brand: 'HDS Technology S.R.L.',

@@ -44,20 +44,20 @@ const breadcrumbSchema = {
   alternates={alternates}
   extraSchemas={[breadcrumbSchema]}
 >
-  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20">
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20 dark:border-[#27272A] dark:bg-[#111116]">
     <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
       <Badge variant="primary" class="mb-5">{t.servicesPage.eyebrow}</Badge>
-      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl dark:text-[#FAFAFA]">
         {t.servicesPage.title}
       </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569]">
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569] dark:text-[#A1A1AA]">
         {t.servicesPage.subtitle}
       </p>
     </div>
   </section>
 
   <!-- Balanced 2-column matrix on desktop (10 = 2 x 5, zero orphan cards) -->
-  <section class="border-b border-[#E2E8F0] bg-white py-16">
+  <section class="border-b border-[#E2E8F0] bg-white py-16 dark:border-[#27272A] dark:bg-[#09090B]">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         {

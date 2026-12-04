@@ -92,31 +92,31 @@ const breadcrumbSchema = {
   ogType="article"
   extraSchemas={[articleSchema, breadcrumbSchema]}
 >
-  <article class="bg-white py-14 sm:py-16">
+  <article class="bg-white py-14 sm:py-16 dark:bg-[#09090B]">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-xs text-[#64748B]">
-        <a href={getLocalizedPath(lang, 'home')} class="hover:text-[#0F172A]">{t.nav.home}</a>
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-xs text-[#64748B] dark:text-[#A1A1AA]">
+        <a href={getLocalizedPath(lang, 'home')} class="hover:text-[#0F172A] dark:hover:text-[#FAFAFA]">{t.nav.home}</a>
         <span aria-hidden="true">/</span>
-        <a href={getLocalizedPath(lang, 'news')} class="hover:text-[#0F172A]">{t.nav.news}</a>
+        <a href={getLocalizedPath(lang, 'news')} class="hover:text-[#0F172A] dark:hover:text-[#FAFAFA]">{t.nav.news}</a>
       </nav>
 
       <div class="flex flex-wrap items-center gap-3">
         <Badge variant="primary">{entry.data.category}</Badge>
-        <span class="font-mono text-xs text-[#64748B]">
+        <span class="font-mono text-xs text-[#64748B] dark:text-[#A1A1AA]">
           {t.newsPage.publishedOn} <time datetime={entry.data.publishedAt}>{entry.data.displayDate}</time>
         </span>
-        <span class="font-mono text-xs text-[#64748B]">
+        <span class="font-mono text-xs text-[#64748B] dark:text-[#A1A1AA]">
           · {entry.data.readTimeMinutes} {t.newsPage.readTimeSuffix}
         </span>
       </div>
 
-      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl dark:text-[#FAFAFA]">
         {entry.data.title}
       </h1>
-      <p class="mt-4 text-lg leading-relaxed text-[#475569]">{entry.data.summary}</p>
+      <p class="mt-4 text-lg leading-relaxed text-[#475569] dark:text-[#A1A1AA]">{entry.data.summary}</p>
 
       <div class="my-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-        <figure class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
+        <figure class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] dark:border-[#27272A] dark:bg-[#111116]">
           <OptimizedPicture
             basePath={getNewsImageBasePath(entry.data.translationKey)}
             alt={entry.data.title}
@@ -125,7 +125,7 @@ const breadcrumbSchema = {
             priority={true}
             imgClass="aspect-video w-full h-auto object-cover"
           />
-          <figcaption class="border-t border-[#E2E8F0] px-4 py-2.5 font-mono text-xs text-[#475569]">
+          <figcaption class="border-t border-[#E2E8F0] px-4 py-2.5 font-mono text-xs text-[#475569] dark:border-[#27272A] dark:text-[#A1A1AA]">
             {entry.data.author}
           </figcaption>
         </figure>
@@ -136,13 +136,13 @@ const breadcrumbSchema = {
         />
       </div>
 
-      <div class="mb-8 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-6">
-        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">Key Points</h2>
-        <ul class="mt-3 space-y-2 text-sm text-[#0F172A]">
+      <div class="mb-8 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-6 dark:border-[#1E40AF] dark:bg-[#172554]/50">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#93C5FD]">Key Points</h2>
+        <ul class="mt-3 space-y-2 text-sm text-[#0F172A] dark:text-[#FAFAFA]">
           {
             entry.data.highlights.map((hl) => (
               <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]" aria-hidden="true" />
                 <span>{hl}</span>
               </li>
             ))
@@ -150,7 +150,7 @@ const breadcrumbSchema = {
         </ul>
       </div>
 
-      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8 text-base leading-relaxed text-[#475569] [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0F172A] [&_strong]:text-[#0F172A] [&_p]:mt-4">
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8 text-base leading-relaxed text-[#475569] [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0F172A] [&_strong]:text-[#0F172A] [&_p]:mt-4 dark:border-[#27272A] dark:bg-[#111116] dark:text-[#A1A1AA] dark:[&_h3]:text-[#FAFAFA] dark:[&_strong]:text-[#FAFAFA]">
         <Content />
       </div>
 

@@ -44,56 +44,56 @@ const breadcrumbSchema = {
   alternates={alternates}
   extraSchemas={[breadcrumbSchema]}
 >
-  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20">
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20 dark:border-[#27272A] dark:bg-[#111116]">
     <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
       <Badge variant="primary" class="mb-5">{t.contactPage.eyebrow}</Badge>
-      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl dark:text-[#FAFAFA]">
         {t.contactPage.title}
       </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569]">
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569] dark:text-[#A1A1AA]">
         {t.contactPage.subtitle}
       </p>
     </div>
   </section>
 
-  <section class="bg-white py-16">
+  <section class="bg-white py-16 dark:bg-[#09090B]">
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
       <div class="space-y-6 lg:col-span-4">
-        <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
-          <h2 class="font-display text-xl font-semibold text-[#0F172A]">{t.contactPage.directChannels}</h2>
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 dark:border-[#27272A] dark:bg-[#111116]">
+          <h2 class="font-display text-xl font-semibold text-[#0F172A] dark:text-[#FAFAFA]">{t.contactPage.directChannels}</h2>
           <dl class="mt-6 space-y-5 text-sm">
             <div>
-              <dt class="font-mono text-xs uppercase text-[#64748B]">{t.site.phoneLabel}</dt>
+              <dt class="font-mono text-xs uppercase text-[#64748B] dark:text-[#A1A1AA]">{t.site.phoneLabel}</dt>
               <dd class="mt-1">
-                <a href="tel:+543515407482" class="text-base font-semibold text-[#0F172A] hover:text-[#2563EB]">
+                <a href="tel:+543515407482" class="text-base font-semibold text-[#0F172A] hover:text-[#2563EB] dark:text-[#FAFAFA] dark:hover:text-[#60A5FA]">
                   +54 (351) 540 7482
                 </a>
               </dd>
             </div>
             <div>
-              <dt class="font-mono text-xs uppercase text-[#64748B]">{t.site.emailLabel}</dt>
+              <dt class="font-mono text-xs uppercase text-[#64748B] dark:text-[#A1A1AA]">{t.site.emailLabel}</dt>
               <dd class="mt-1">
-                <a href="mailto:info@hds.cx" class="text-base font-semibold text-[#0F172A] hover:text-[#2563EB]">
+                <a href="mailto:info@hds.cx" class="text-base font-semibold text-[#0F172A] hover:text-[#2563EB] dark:text-[#FAFAFA] dark:hover:text-[#60A5FA]">
                   info@hds.cx
                 </a>
               </dd>
             </div>
             <div>
-              <dt class="font-mono text-xs uppercase text-[#64748B]">{t.site.locationLabel}</dt>
-              <dd class="mt-1 text-[#0F172A]">{t.site.locationValue}</dd>
+              <dt class="font-mono text-xs uppercase text-[#64748B] dark:text-[#A1A1AA]">{t.site.locationLabel}</dt>
+              <dd class="mt-1 text-[#0F172A] dark:text-[#FAFAFA]">{t.site.locationValue}</dd>
             </div>
             <div>
-              <dt class="font-mono text-xs uppercase text-[#64748B]">{t.site.hoursLabel}</dt>
-              <dd class="mt-1 text-[#475569]">{t.site.hoursValue}</dd>
+              <dt class="font-mono text-xs uppercase text-[#64748B] dark:text-[#A1A1AA]">{t.site.hoursLabel}</dt>
+              <dd class="mt-1 text-[#475569] dark:text-[#A1A1AA]">{t.site.hoursValue}</dd>
             </div>
           </dl>
         </div>
       </div>
 
       <div class="lg:col-span-8">
-        <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
-          <h2 class="font-display text-2xl font-bold text-[#0F172A]">{t.contactPage.formTitle}</h2>
-          <p class="mt-2 mb-6 text-xs text-[#64748B]">{t.contactPage.formNote}</p>
+        <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8 dark:border-[#27272A] dark:bg-[#111116]">
+          <h2 class="font-display text-2xl font-bold text-[#0F172A] dark:text-[#FAFAFA]">{t.contactPage.formTitle}</h2>
+          <p class="mt-2 mb-6 text-xs text-[#64748B] dark:text-[#A1A1AA]">{t.contactPage.formNote}</p>
 
           <ContactForm client:load copy={t.contactPage.form} services={services} />
         </div>

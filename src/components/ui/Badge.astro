@@ -7,10 +7,10 @@ interface Props {
 const { variant = 'default', class: className = '' } = Astro.props;
 
 const variants: Record<NonNullable<Props['variant']>, string> = {
-  default: 'bg-[#F1F5F9] text-[#334155] border-[#E2E8F0]',
-  primary: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
-  success: 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]',
-  outline: 'bg-white text-[#334155] border-[#CBD5E1]',
+  default: 'bg-[#F1F5F9] text-[#334155] border-[#E2E8F0] dark:bg-[#18181F] dark:text-[#D4D4D8] dark:border-[#27272A]',
+  primary: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE] dark:bg-[#172554]/70 dark:text-[#93C5FD] dark:border-[#1E40AF]',
+  success: 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0] dark:bg-[#064E3B]/60 dark:text-[#6EE7B7] dark:border-[#065F46]',
+  outline: 'bg-white text-[#334155] border-[#CBD5E1] dark:bg-[#111116] dark:text-[#D4D4D8] dark:border-[#3F3F46]',
 };
 ---
 

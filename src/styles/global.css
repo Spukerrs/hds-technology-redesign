@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
   font-family: "Space Grotesk";
@@ -51,6 +52,12 @@
     color-scheme: light;
   }
 
+  html.dark {
+    background-color: #09090B;
+    color: #FAFAFA;
+    color-scheme: dark;
+  }
+
   body {
     background-color: #FFFFFF;
     color: #0F172A;
@@ -60,6 +67,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  html.dark body {
+    background-color: #09090B;
+    color: #FAFAFA;
+  }
+
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
@@ -67,6 +79,10 @@
   :focus-visible {
     outline: 2px solid #2563EB;
     outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #60A5FA;
   }
 
   :target,
@@ -84,11 +100,23 @@
     background-size: 48px 48px;
   }
 
+  html.dark .bg-industrial-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  }
+
   .bg-industrial-grid-fine {
     background-image:
       linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
     background-size: 24px 24px;
+  }
+
+  html.dark .bg-industrial-grid-fine {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   }
 
   /* Marquee track using GPU transform only */
@@ -164,6 +192,14 @@
     );
     transition: opacity 0.25s ease;
     z-index: 0;
+  }
+
+  html.dark .hds-spotlight::before {
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(59, 130, 246, 0.14),
+      transparent 65%
+    );
   }
 
   .hds-spotlight > * {

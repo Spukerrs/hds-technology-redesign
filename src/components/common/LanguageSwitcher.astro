@@ -14,7 +14,7 @@ const localeOrder: Locale[] = ['es', 'en', 'pt'];
 const hrefMap = new Map(alternates.map((item) => [item.lang, item.href]));
 ---
 
-<nav aria-label={label} class="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
+<nav aria-label={label} class="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 dark:border-[#27272A] dark:bg-[#111116]">
   {
     localeOrder.map((code) => {
       const href = hrefMap.get(code) ?? `/${code}/`;
@@ -31,7 +31,7 @@ const hrefMap = new Map(alternates.map((item) => [item.lang, item.href]));
             'inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md px-2.5 font-mono text-xs font-medium transition-colors',
             isActive
               ? 'bg-[#2563EB] text-white shadow-xs'
-              : 'text-[#475569] hover:bg-white hover:text-[#0F172A]',
+              : 'text-[#475569] hover:bg-white hover:text-[#0F172A] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-[#FAFAFA]',
           ]}
         >
           <span>{meta.code}</span>

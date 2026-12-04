@@ -1,0 +1,204 @@
+---
+interface Props {
+  label: string;
+  lightLabel: string;
+  darkLabel: string;
+  systemLabel: string;
+}
+
+const { label, lightLabel, darkLabel, systemLabel } = Astro.props;
+
+const options = [
+  { id: 'light', label: lightLabel },
+  { id: 'dark', label: darkLabel },
+  { id: 'system', label: systemLabel },
+] as const;
+---
+
+<div class="relative" data-theme-switcher>
+  <button
+    type="button"
+    id="theme-menu-button"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="theme-menu-panel"
+    aria-label={label}
+    title={label}
+    class="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] transition-colors hover:bg-[#F1F5F9] dark:border-[#27272A] dark:bg-[#111116] dark:text-[#FAFAFA] dark:hover:bg-[#18181F]"
+  >
+    <!-- Sun icon shown in light mode -->
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      class="dark:hidden"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+    <!-- Moon icon shown in dark mode -->
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      class="hidden dark:block"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  </button>
+
+  <div
+    id="theme-menu-panel"
+    role="menu"
+    aria-labelledby="theme-menu-button"
+    hidden
+    class="absolute right-0 top-full z-50 mt-2 w-40 rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-xl dark:border-[#3F3F46] dark:bg-[#111116]"
+  >
+    {
+      options.map((opt) => (
+        <button
+          type="button"
+          role="menuitemradio"
+          aria-checked="false"
+          data-theme-option={opt.id}
+          class="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-[#FAFAFA]"
+        >
+          <span class="inline-flex items-center gap-2">
+            {opt.id === 'light' && (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            )}
+            {opt.id === 'dark' && (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            )}
+            {opt.id === 'system' && (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="14" x="2" y="3" rx="2" />
+                <line x1="8" x2="16" y1="21" y2="21" />
+                <line x1="12" x2="12" y1="17" y2="21" />
+              </svg>
+            )}
+            <span>{opt.label}</span>
+          </span>
+          <span
+            data-theme-check
+            aria-hidden="true"
+            class="hidden h-1.5 w-1.5 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]"
+          />
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const STORAGE_KEY = 'hds-theme';
+    const btn = document.getElementById('theme-menu-button');
+    const panel = document.getElementById('theme-menu-panel');
+    if (!btn || !panel) return;
+
+    const options = Array.from(panel.querySelectorAll('[data-theme-option]'));
+    const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    const getStoredMode = () => {
+      try {
+        const val = localStorage.getItem(STORAGE_KEY);
+        return val === 'light' || val === 'dark' || val === 'system' ? val : 'system';
+      } catch (e) {
+        return 'system';
+      }
+    };
+
+    const applyMode = (mode, persist) => {
+      if (persist) {
+        try {
+          localStorage.setItem(STORAGE_KEY, mode);
+        } catch (e) {}
+      }
+
+      const prefersDark = mq ? mq.matches : false;
+      const isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+      const root = document.documentElement;
+      root.classList.toggle('dark', isDark);
+      root.style.colorScheme = isDark ? 'dark' : 'light';
+
+      for (const opt of options) {
+        const active = opt.getAttribute('data-theme-option') === mode;
+        opt.setAttribute('aria-checked', String(active));
+        opt.classList.toggle('bg-[#EFF6FF]', active);
+        opt.classList.toggle('text-[#1D4ED8]', active);
+        opt.classList.toggle('dark:bg-[#1E293B]', active);
+        opt.classList.toggle('dark:text-[#93C5FD]', active);
+        const dot = opt.querySelector('[data-theme-check]');
+        if (dot) dot.classList.toggle('hidden', !active);
+      }
+    };
+
+    const setOpen = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+
+    applyMode(getStoredMode(), false);
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(panel.hidden);
+    });
+
+    for (const opt of options) {
+      opt.addEventListener('click', () => {
+        const mode = opt.getAttribute('data-theme-option') || 'system';
+        applyMode(mode, true);
+        setOpen(false);
+        btn.focus();
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        setOpen(false);
+        btn.focus();
+      } else if (!panel.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault();
+        const idx = options.indexOf(document.activeElement);
+        const next =
+          e.key === 'ArrowDown'
+            ? (idx + 1) % options.length
+            : (idx - 1 + options.length) % options.length;
+        options[next].focus();
+      }
+    });
+
+    if (mq && mq.addEventListener) {
+      mq.addEventListener('change', () => {
+        if (getStoredMode() === 'system') {
+          applyMode('system', false);
+        }
+      });
+    }
+  })();
+</script>

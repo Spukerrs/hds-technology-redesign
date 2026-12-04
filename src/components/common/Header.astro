@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { extractSlug, getLocalizedPath, useTranslations } from '@/i18n/utils';
 import type { Locale } from '@/i18n/ui';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 import type { AlternateLink } from './SEOHead.astro';
 
 interface Props {
@@ -29,7 +30,7 @@ const isCurrent = (target: string) => currentPath === target;
 const isServicesSection = currentPath.startsWith(servicesHref);
 ---
 
-<header class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md dark:border-[#27272A] dark:bg-[#09090B]/95">
   <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
     <a
       href={homeHref}
@@ -42,7 +43,15 @@ const isServicesSection = currentPath.startsWith(servicesHref);
         width="143"
         height="40"
         decoding="sync"
-        class="h-9 w-auto shrink-0"
+        class="h-8 w-auto shrink-0 sm:h-9 dark:hidden"
+      />
+      <img
+        src="/images/brand/logo-hds-dark.svg"
+        alt="HDS Technology S.R.L."
+        width="143"
+        height="40"
+        decoding="sync"
+        class="hidden h-8 w-auto shrink-0 sm:h-9 dark:block"
       />
     </a>
 
@@ -54,8 +63,8 @@ const isServicesSection = currentPath.startsWith(servicesHref);
         class:list={[
           'inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
           isCurrent(homeHref)
-            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
-            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+            ? 'bg-[#EFF6FF] text-[#1D4ED8] dark:bg-[#172554]/60 dark:text-[#93C5FD]'
+            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-[#FAFAFA]',
         ]}
       >
         {t.nav.home}
@@ -67,14 +76,14 @@ const isServicesSection = currentPath.startsWith(servicesHref);
         class:list={[
           'inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
           isCurrent(companyHref)
-            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
-            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+            ? 'bg-[#EFF6FF] text-[#1D4ED8] dark:bg-[#172554]/60 dark:text-[#93C5FD]'
+            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-[#FAFAFA]',
         ]}
       >
         {t.nav.company}
       </a>
 
-      <!-- High-contrast opaque white dropdown covering ALL 10 services -->
+      <!-- High-contrast opaque dropdown covering ALL 10 services -->
       <div class="relative" data-dropdown>
         <button
           type="button"
@@ -84,8 +93,8 @@ const isServicesSection = currentPath.startsWith(servicesHref);
           class:list={[
             'inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
             isServicesSection
-              ? 'bg-[#EFF6FF] text-[#1D4ED8]'
-              : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+              ? 'bg-[#EFF6FF] text-[#1D4ED8] dark:bg-[#172554]/60 dark:text-[#93C5FD]'
+              : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-[#FAFAFA]',
           ]}
         >
           <span>{t.nav.services}</span>
@@ -97,13 +106,13 @@ const isServicesSection = currentPath.startsWith(servicesHref);
         <div
           id="services-menu-panel"
           hidden
-          class="absolute left-1/2 top-full mt-2 w-[660px] -translate-x-1/2 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xl"
+          class="absolute left-1/2 top-full mt-2 w-[660px] -translate-x-1/2 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xl dark:border-[#3F3F46] dark:bg-[#111116]"
         >
-          <div class="mb-3 flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
-            <span class="font-mono text-xs font-semibold text-[#1D4ED8]">10 AREAS // ENGINEERING MATRIX</span>
+          <div class="mb-3 flex items-center justify-between border-b border-[#E2E8F0] pb-2.5 dark:border-[#27272A]">
+            <span class="font-mono text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">10 AREAS // ENGINEERING MATRIX</span>
             <a
               href={servicesHref}
-              class="text-xs font-semibold text-[#0F172A] underline decoration-[#2563EB] underline-offset-4 hover:text-[#1D4ED8]"
+              class="text-xs font-semibold text-[#0F172A] underline decoration-[#2563EB] underline-offset-4 hover:text-[#1D4ED8] dark:text-[#FAFAFA] dark:decoration-[#60A5FA] dark:hover:text-[#93C5FD]"
             >
               {t.nav.allServices}
             </a>
@@ -114,10 +123,10 @@ const isServicesSection = currentPath.startsWith(servicesHref);
                 <li>
                   <a
                     href={getLocalizedPath(lang, 'services', extractSlug(srv.id))}
-                    class="flex items-start gap-2.5 rounded-lg border border-transparent p-2 text-left transition-colors hover:border-[#E2E8F0] hover:bg-[#F8FAFC]"
+                    class="flex items-start gap-2.5 rounded-lg border border-transparent p-2 text-left transition-colors hover:border-[#E2E8F0] hover:bg-[#F8FAFC] dark:hover:border-[#27272A] dark:hover:bg-[#18181F]"
                   >
-                    <span class="mt-0.5 font-mono text-[11px] font-semibold text-[#1D4ED8]">{srv.data.code}</span>
-                    <span class="text-sm font-medium leading-snug text-[#0F172A]">{srv.data.shortTitle}</span>
+                    <span class="mt-0.5 font-mono text-[11px] font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">{srv.data.code}</span>
+                    <span class="text-sm font-medium leading-snug text-[#0F172A] dark:text-[#FAFAFA]">{srv.data.shortTitle}</span>
                   </a>
                 </li>
               ))
@@ -132,8 +141,8 @@ const isServicesSection = currentPath.startsWith(servicesHref);
         class:list={[
           'inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
           currentPath.startsWith(portfolioHref)
-            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
-            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+            ? 'bg-[#EFF6FF] text-[#1D4ED8] dark:bg-[#172554]/60 dark:text-[#93C5FD]'
+            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-[#FAFAFA]',
         ]}
       >
         {t.nav.portfolio}
@@ -145,15 +154,22 @@ const isServicesSection = currentPath.startsWith(servicesHref);
         class:list={[
           'inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
           currentPath.startsWith(newsHref)
-            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
-            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+            ? 'bg-[#EFF6FF] text-[#1D4ED8] dark:bg-[#172554]/60 dark:text-[#93C5FD]'
+            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-[#FAFAFA]',
         ]}
       >
         {t.nav.news}
       </a>
     </nav>
 
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-2">
+      <ThemeSwitcher
+        label={t.nav.themeLabel}
+        lightLabel={t.nav.themeLight}
+        darkLabel={t.nav.themeDark}
+        systemLabel={t.nav.themeSystem}
+      />
+
       <LanguageSwitcher lang={lang} alternates={alternates} label={t.nav.languageLabel} />
 
       <a
@@ -171,7 +187,7 @@ const isServicesSection = currentPath.startsWith(servicesHref);
         aria-label={t.nav.openMenu}
         data-open-label={t.nav.openMenu}
         data-close-label={t.nav.closeMenu}
-        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9] lg:hidden"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9] lg:hidden dark:border-[#27272A] dark:bg-[#111116] dark:text-[#FAFAFA] dark:hover:bg-[#18181F]"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -181,18 +197,18 @@ const isServicesSection = currentPath.startsWith(servicesHref);
   </div>
 
   <!-- Mobile Navigation Panel -->
-  <div id="mobile-menu-drawer" hidden class="border-t border-[#E2E8F0] bg-white px-4 py-5 lg:hidden">
+  <div id="mobile-menu-drawer" hidden class="border-t border-[#E2E8F0] bg-white px-4 py-5 lg:hidden dark:border-[#27272A] dark:bg-[#09090B]">
     <nav aria-label="Mobile" class="space-y-2">
-      <a href={homeHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]">
+      <a href={homeHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC] dark:text-[#FAFAFA] dark:hover:bg-[#18181F]">
         {t.nav.home}
       </a>
-      <a href={companyHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]">
+      <a href={companyHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC] dark:text-[#FAFAFA] dark:hover:bg-[#18181F]">
         {t.nav.company}
       </a>
-      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-[#27272A] dark:bg-[#111116]">
         <div class="mb-2 flex items-center justify-between">
-          <span class="font-mono text-xs font-semibold text-[#1D4ED8]">{t.nav.services} (10)</span>
-          <a href={servicesHref} class="text-xs font-semibold text-[#0F172A] underline">{t.nav.allServices}</a>
+          <span class="font-mono text-xs font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">{t.nav.services} (10)</span>
+          <a href={servicesHref} class="text-xs font-semibold text-[#0F172A] underline dark:text-[#FAFAFA]">{t.nav.allServices}</a>
         </div>
         <ul class="grid grid-cols-1 gap-1 sm:grid-cols-2">
           {
@@ -200,9 +216,9 @@ const isServicesSection = currentPath.startsWith(servicesHref);
               <li>
                 <a
                   href={getLocalizedPath(lang, 'services', extractSlug(srv.id))}
-                  class="flex items-center gap-2 rounded px-2 py-1.5 text-sm text-[#475569] hover:bg-white hover:text-[#0F172A]"
+                  class="flex items-center gap-2 rounded px-2 py-1.5 text-sm text-[#475569] hover:bg-white hover:text-[#0F172A] dark:text-[#A1A1AA] dark:hover:bg-[#18181F] dark:hover:text-[#FAFAFA]"
                 >
-                  <span class="font-mono text-[11px] font-semibold text-[#1D4ED8]">{srv.data.code}</span>
+                  <span class="font-mono text-[11px] font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">{srv.data.code}</span>
                   <span>{srv.data.shortTitle}</span>
                 </a>
               </li>
@@ -210,10 +226,10 @@ const isServicesSection = currentPath.startsWith(servicesHref);
           }
         </ul>
       </div>
-      <a href={portfolioHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]">
+      <a href={portfolioHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC] dark:text-[#FAFAFA] dark:hover:bg-[#18181F]">
         {t.nav.portfolio}
       </a>
-      <a href={newsHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]">
+      <a href={newsHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC] dark:text-[#FAFAFA] dark:hover:bg-[#18181F]">
         {t.nav.news}
       </a>
       <a href={contactHref} class="mt-3 flex min-h-[44px] items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-base font-medium text-white">

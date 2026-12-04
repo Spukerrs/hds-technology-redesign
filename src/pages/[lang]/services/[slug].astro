@@ -80,14 +80,14 @@ const breadcrumbSchema = {
   alternates={alternates}
   extraSchemas={[serviceSchema, breadcrumbSchema]}
 >
-  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-14 sm:py-16">
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-14 sm:py-16 dark:border-[#27272A] dark:bg-[#111116]">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-xs text-[#64748B]">
-        <a href={getLocalizedPath(lang, 'home')} class="hover:text-[#0F172A]">{t.nav.home}</a>
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-xs text-[#64748B] dark:text-[#A1A1AA]">
+        <a href={getLocalizedPath(lang, 'home')} class="hover:text-[#0F172A] dark:hover:text-[#FAFAFA]">{t.nav.home}</a>
         <span aria-hidden="true">/</span>
-        <a href={getLocalizedPath(lang, 'services')} class="hover:text-[#0F172A]">{t.nav.services}</a>
+        <a href={getLocalizedPath(lang, 'services')} class="hover:text-[#0F172A] dark:hover:text-[#FAFAFA]">{t.nav.services}</a>
         <span aria-hidden="true">/</span>
-        <span class="font-semibold text-[#1D4ED8]">{entry.data.code}</span>
+        <span class="font-semibold text-[#1D4ED8] dark:text-[#60A5FA]">{entry.data.code}</span>
       </nav>
 
       <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
@@ -96,10 +96,10 @@ const breadcrumbSchema = {
             <Badge variant="primary">{entry.data.code}</Badge>
             <Badge variant="outline">{entry.data.category}</Badge>
           </div>
-          <h1 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+          <h1 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl dark:text-[#FAFAFA]">
             {entry.data.title}
           </h1>
-          <p class="mt-5 text-lg leading-relaxed text-[#475569]">{entry.data.summary}</p>
+          <p class="mt-5 text-lg leading-relaxed text-[#475569] dark:text-[#A1A1AA]">{entry.data.summary}</p>
 
           <div class="mt-8 flex flex-wrap gap-3">
             <Button
@@ -116,7 +116,7 @@ const breadcrumbSchema = {
         </div>
 
         <div class="space-y-4 lg:col-span-5">
-          <figure class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm">
+          <figure class="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm dark:border-[#27272A] dark:bg-[#09090B]">
             <OptimizedPicture
               basePath={`/images/services/${entry.data.diagram}`}
               alt={entry.data.title}
@@ -125,7 +125,7 @@ const breadcrumbSchema = {
               priority={true}
               imgClass="aspect-video w-full h-auto object-cover"
             />
-            <figcaption class="border-t border-[#E2E8F0] px-4 py-2 font-mono text-xs text-[#475569]">
+            <figcaption class="border-t border-[#E2E8F0] px-4 py-2 font-mono text-xs text-[#475569] dark:border-[#27272A] dark:text-[#A1A1AA]">
               {entry.data.code} // {entry.data.category}
             </figcaption>
           </figure>
@@ -140,23 +140,23 @@ const breadcrumbSchema = {
   </section>
 
   <!-- Specifications & MDX Narrative -->
-  <section class="border-b border-[#E2E8F0] bg-white py-16">
+  <section class="border-b border-[#E2E8F0] bg-white py-16 dark:border-[#27272A] dark:bg-[#09090B]">
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
       <div class="lg:col-span-7">
-        <div class="prose-hds rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8 text-base leading-relaxed text-[#475569] [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0F172A] [&_strong]:text-[#0F172A] [&_p]:mt-4 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5">
+        <div class="prose-hds rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8 text-base leading-relaxed text-[#475569] [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0F172A] [&_strong]:text-[#0F172A] [&_p]:mt-4 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 dark:border-[#27272A] dark:bg-[#111116] dark:text-[#A1A1AA] dark:[&_h3]:text-[#FAFAFA] dark:[&_strong]:text-[#FAFAFA]">
           <Content />
         </div>
       </div>
 
       <aside class="space-y-6 lg:col-span-5">
-        <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs">
-          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+        <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs dark:border-[#27272A] dark:bg-[#111116]">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA]">
             {t.servicesPage.toolsLabel}
           </h2>
           <ul class="mt-4 flex flex-wrap gap-2">
             {
               entry.data.tools.map((tool) => (
-                <li class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 font-mono text-xs text-[#0F172A]">
+                <li class="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 font-mono text-xs text-[#0F172A] dark:border-[#27272A] dark:bg-[#18181F] dark:text-[#FAFAFA]">
                   {tool}
                 </li>
               ))
@@ -164,15 +164,15 @@ const breadcrumbSchema = {
           </ul>
         </div>
 
-        <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs">
-          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+        <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs dark:border-[#27272A] dark:bg-[#111116]">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA]">
             {t.servicesPage.deliverablesLabel}
           </h2>
-          <ul class="mt-4 space-y-2.5 text-sm text-[#0F172A]">
+          <ul class="mt-4 space-y-2.5 text-sm text-[#0F172A] dark:text-[#FAFAFA]">
             {
               entry.data.deliverables.map((item) => (
                 <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" aria-hidden="true" />
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))
@@ -184,15 +184,15 @@ const breadcrumbSchema = {
   </section>
 
   <!-- Applications & Benefits -->
-  <section class="bg-[#F8FAFC] py-16">
+  <section class="bg-[#F8FAFC] py-16 dark:bg-[#111116]">
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-      <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
-        <h2 class="font-display text-xl font-semibold text-[#0F172A]">{t.servicesPage.applicationsLabel}</h2>
-        <ul class="mt-4 space-y-3 text-sm text-[#475569]">
+      <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8 dark:border-[#27272A] dark:bg-[#09090B]">
+        <h2 class="font-display text-xl font-semibold text-[#0F172A] dark:text-[#FAFAFA]">{t.servicesPage.applicationsLabel}</h2>
+        <ul class="mt-4 space-y-3 text-sm text-[#475569] dark:text-[#A1A1AA]">
           {
             entry.data.applications.map((app) => (
               <li class="flex items-start gap-2.5">
-                <span class="font-mono font-bold text-[#2563EB]" aria-hidden="true">→</span>
+                <span class="font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true">→</span>
                 <span>{app}</span>
               </li>
             ))
@@ -200,13 +200,13 @@ const breadcrumbSchema = {
         </ul>
       </div>
 
-      <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
-        <h2 class="font-display text-xl font-semibold text-[#0F172A]">{t.servicesPage.benefitsLabel}</h2>
-        <ul class="mt-4 space-y-3 text-sm text-[#475569]">
+      <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8 dark:border-[#27272A] dark:bg-[#09090B]">
+        <h2 class="font-display text-xl font-semibold text-[#0F172A] dark:text-[#FAFAFA]">{t.servicesPage.benefitsLabel}</h2>
+        <ul class="mt-4 space-y-3 text-sm text-[#475569] dark:text-[#A1A1AA]">
           {
             entry.data.benefits.map((ben) => (
               <li class="flex items-start gap-2.5">
-                <span class="font-mono font-bold text-[#059669]" aria-hidden="true">✓</span>
+                <span class="font-mono font-bold text-[#059669] dark:text-[#34D399]" aria-hidden="true">✓</span>
                 <span>{ben}</span>
               </li>
             ))

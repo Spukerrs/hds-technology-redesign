@@ -43,24 +43,24 @@ const breadcrumbSchema = {
   alternates={alternates}
   extraSchemas={[breadcrumbSchema]}
 >
-  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20">
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20 dark:border-[#27272A] dark:bg-[#111116]">
     <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
       <Badge variant="primary" class="mb-5">{t.portfolioPage.eyebrow}</Badge>
-      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl dark:text-[#FAFAFA]">
         {t.portfolioPage.title}
       </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569]">
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569] dark:text-[#A1A1AA]">
         {t.portfolioPage.subtitle}
       </p>
 
-      <aside class="mx-auto mt-8 max-w-3xl rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-left text-sm text-[#1E3A8A] sm:p-5">
+      <aside class="mx-auto mt-8 max-w-3xl rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-left text-sm text-[#1E3A8A] sm:p-5 dark:border-[#1E40AF] dark:bg-[#172554]/50 dark:text-[#BFDBFE]">
         {t.portfolioPage.disclaimer}
       </aside>
     </div>
   </section>
 
   <!-- Balanced 2-column grid (4 case studies = 2 x 2) -->
-  <section class="bg-white py-16">
+  <section class="bg-white py-16 dark:bg-[#09090B]">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {

@@ -37,7 +37,7 @@ const { diagram, alt, caption, priority = false, class: className = '' } = Astro
 const src = diagramMap[diagram];
 ---
 
-<figure class:list={['overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#0F172A] shadow-xs', className]}>
+<figure class:list={['overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#0F172A] shadow-xs dark:border-[#27272A]', className]}>
   <img
     src={src}
     alt={alt}

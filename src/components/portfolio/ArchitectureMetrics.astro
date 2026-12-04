@@ -15,9 +15,9 @@ const { metrics, columns = 2 } = Astro.props;
 <dl class:list={['grid gap-3', columns === 4 ? 'grid-cols-2 lg:grid-cols-4' : 'grid-cols-2']}>
   {
     metrics.map((m) => (
-      <div class="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3">
-        <dt class="text-[11px] leading-tight text-[#64748B]">{m.label}</dt>
-        <dd class="mt-1 font-display text-lg font-bold text-[#0F172A]">{m.value}</dd>
+      <div class="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3 dark:border-[#27272A] dark:bg-[#18181F]">
+        <dt class="text-[11px] leading-tight text-[#64748B] dark:text-[#A1A1AA]">{m.label}</dt>
+        <dd class="mt-1 font-display text-lg font-bold text-[#0F172A] dark:text-[#FAFAFA]">{m.value}</dd>
       </div>
     ))
   }

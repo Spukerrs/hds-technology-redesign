@@ -49,20 +49,20 @@ const breadcrumbSchema = {
   alternates={alternates}
   extraSchemas={[breadcrumbSchema]}
 >
-  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20">
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20 dark:border-[#27272A] dark:bg-[#111116]">
     <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
       <Badge variant="primary" class="mb-5">{t.newsPage.eyebrow}</Badge>
-      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl dark:text-[#FAFAFA]">
         {t.newsPage.title}
       </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569]">
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569] dark:text-[#A1A1AA]">
         {t.newsPage.subtitle}
       </p>
     </div>
   </section>
 
   <!-- 3-Column Uniform Grid (Zero orphan columns) -->
-  <section class="bg-white py-16">
+  <section class="bg-white py-16 dark:bg-[#09090B]">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
         {
@@ -72,10 +72,10 @@ const breadcrumbSchema = {
             return (
               <article
                 data-reveal
-                class="hds-spotlight group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-colors hover:border-[#93C5FD]"
+                class="hds-spotlight group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-colors hover:border-[#93C5FD] dark:border-[#27272A] dark:bg-[#111116] dark:hover:border-[#3B82F6]"
               >
                 <div>
-                  <div class="overflow-hidden border-b border-[#E2E8F0] bg-[#F1F5F9]">
+                  <div class="overflow-hidden border-b border-[#E2E8F0] bg-[#F1F5F9] dark:border-[#27272A] dark:bg-[#18181F]">
                     <OptimizedPicture
                       basePath={imageBase}
                       alt={post.data.title}
@@ -87,27 +87,27 @@ const breadcrumbSchema = {
                   <div class="p-6 pb-0">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <Badge variant="primary">{post.data.category}</Badge>
-                      <time datetime={post.data.publishedAt} class="font-mono text-xs text-[#64748B]">
+                      <time datetime={post.data.publishedAt} class="font-mono text-xs text-[#64748B] dark:text-[#A1A1AA]">
                         {post.data.displayDate}
                       </time>
                     </div>
-                    <h2 class="mt-3 font-display text-xl font-semibold leading-snug text-[#0F172A]">
-                      <a href={href} class="hover:text-[#2563EB]">
+                    <h2 class="mt-3 font-display text-xl font-semibold leading-snug text-[#0F172A] dark:text-[#FAFAFA]">
+                      <a href={href} class="hover:text-[#2563EB] dark:hover:text-[#60A5FA]">
                         {post.data.title}
                       </a>
                     </h2>
-                    <p class="mt-3 text-sm leading-relaxed text-[#475569]">{post.data.summary}</p>
+                    <p class="mt-3 text-sm leading-relaxed text-[#475569] dark:text-[#A1A1AA]">{post.data.summary}</p>
                   </div>
                 </div>
 
-                <div class="mt-6 flex items-center justify-between border-t border-[#E2E8F0] px-6 pb-6 pt-4">
-                  <span class="font-mono text-xs text-[#64748B]">
+                <div class="mt-6 flex items-center justify-between border-t border-[#E2E8F0] px-6 pb-6 pt-4 dark:border-[#27272A]">
+                  <span class="font-mono text-xs text-[#64748B] dark:text-[#A1A1AA]">
                     {post.data.readTimeMinutes} {t.newsPage.readTimeSuffix}
                   </span>
                   <a
                     href={href}
                     aria-label={`${t.newsPage.readArticle}: ${post.data.title}`}
-                    class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:text-[#0F172A]"
+                    class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:text-[#0F172A] dark:text-[#60A5FA] dark:hover:text-[#FAFAFA]"
                   >
                     <span>{t.newsPage.readArticle}</span>
                     <span aria-hidden="true">→</span>

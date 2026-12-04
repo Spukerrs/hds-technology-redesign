@@ -13,18 +13,18 @@ const firstHalf = clientPartners.slice(0, 14);
 const secondHalf = clientPartners.slice(14);
 ---
 
-<section class="overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20">
+<section class="overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20 dark:border-[#27272A] dark:bg-[#111116]">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div data-reveal class="mx-auto max-w-2xl text-center">
       <Badge variant="success" class="mb-4">{t.home.clientsEyebrow}</Badge>
-      <h2 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl dark:text-[#FAFAFA]">
         {t.home.clientsTitle}
       </h2>
-      <p class="mt-3 text-base text-[#475569]">{t.home.clientsSubtitle}</p>
+      <p class="mt-3 text-base text-[#475569] dark:text-[#A1A1AA]">{t.home.clientsSubtitle}</p>
     </div>
   </div>
 
-  <!-- Accessible CSS-only marquee track using real client logos on light surface -->
+  <!-- Accessible CSS-only marquee track using real client logos -->
   <div class="mt-10 space-y-4">
     <div class="overflow-hidden">
       <ul class="animate-marquee gap-4 px-4" aria-label={t.home.clientsTitle}>
@@ -32,9 +32,9 @@ const secondHalf = clientPartners.slice(14);
           [...firstHalf, ...firstHalf].map((client, idx) => (
             <li
               aria-hidden={idx >= firstHalf.length ? 'true' : undefined}
-              class="group flex h-24 w-44 shrink-0 flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xs transition-all duration-300 hover:border-[#93C5FD]"
+              class="group flex h-24 w-44 shrink-0 flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xs transition-all duration-300 hover:border-[#93C5FD] dark:border-[#27272A] dark:bg-[#09090B] dark:hover:border-[#3B82F6]"
             >
-              <picture class="flex h-12 w-full items-center justify-center">
+              <picture class="flex h-12 w-full items-center justify-center rounded-md dark:bg-[#F1F5F9] dark:px-2 dark:py-1">
                 <source srcset={`/images/clients/${client.slug}.avif`} type="image/avif" />
                 <source srcset={`/images/clients/${client.slug}.webp`} type="image/webp" />
                 <img
@@ -44,10 +44,10 @@ const secondHalf = clientPartners.slice(14);
                   height="90"
                   loading="lazy"
                   decoding="async"
-                  class="max-h-12 w-auto object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
+                  class="max-h-10 w-auto object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
                 />
               </picture>
-              <span class="mt-1.5 truncate font-mono text-[10px] text-[#64748B]">{client.sector}</span>
+              <span class="mt-1.5 truncate font-mono text-[10px] text-[#64748B] dark:text-[#A1A1AA]">{client.sector}</span>
             </li>
           ))
         }
@@ -60,9 +60,9 @@ const secondHalf = clientPartners.slice(14);
           [...secondHalf, ...secondHalf].map((client, idx) => (
             <li
               aria-hidden={idx >= secondHalf.length ? 'true' : undefined}
-              class="group flex h-24 w-44 shrink-0 flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xs transition-all duration-300 hover:border-[#93C5FD]"
+              class="group flex h-24 w-44 shrink-0 flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xs transition-all duration-300 hover:border-[#93C5FD] dark:border-[#27272A] dark:bg-[#09090B] dark:hover:border-[#3B82F6]"
             >
-              <picture class="flex h-12 w-full items-center justify-center">
+              <picture class="flex h-12 w-full items-center justify-center rounded-md dark:bg-[#F1F5F9] dark:px-2 dark:py-1">
                 <source srcset={`/images/clients/${client.slug}.avif`} type="image/avif" />
                 <source srcset={`/images/clients/${client.slug}.webp`} type="image/webp" />
                 <img
@@ -72,10 +72,10 @@ const secondHalf = clientPartners.slice(14);
                   height="90"
                   loading="lazy"
                   decoding="async"
-                  class="max-h-12 w-auto object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
+                  class="max-h-10 w-auto object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
                 />
               </picture>
-              <span class="mt-1.5 truncate font-mono text-[10px] text-[#64748B]">{client.sector}</span>
+              <span class="mt-1.5 truncate font-mono text-[10px] text-[#64748B] dark:text-[#A1A1AA]">{client.sector}</span>
             </li>
           ))
         }

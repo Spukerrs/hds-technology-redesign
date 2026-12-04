@@ -24,6 +24,18 @@ const t = useTranslations(props.lang);
 <!doctype html>
 <html lang={localeLabels[props.lang].htmlLang}>
   <head>
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('hds-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || ((!stored || stored === 'system') && prefersDark);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
     <SEOHead
       title={props.title}
       description={props.description}
@@ -35,7 +47,7 @@ const t = useTranslations(props.lang);
       extraSchemas={props.extraSchemas}
     />
   </head>
-  <body class="bg-white text-[#0F172A] antialiased selection:bg-[#2563EB] selection:text-white">
+  <body class="bg-white text-[#0F172A] antialiased selection:bg-[#2563EB] selection:text-white dark:bg-[#09090B] dark:text-[#FAFAFA]">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
