@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <rect width="640" height="360" fill="#111116"/>
+  <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360" stroke="#27272A" stroke-width="0.75"/>
+  <rect x="24" y="24" width="592" height="312" stroke="#3F3F46" stroke-width="1"/>
+  <!-- Cell safety perimeter -->
+  <rect x="96" y="64" width="448" height="232" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="108" y="84" fill="#60A5FA" font-family="monospace" font-size="11">CELL_ZONE // ROBCAD KINEMATIC ENVELOPE</text>
+  <!-- Workpiece jig -->
+  <rect x="270" y="156" width="100" height="64" fill="#16161D" stroke="#FAFAFA" stroke-width="1.5"/>
+  <line x1="270" y1="188" x2="370" y2="188" stroke="#3F3F46" stroke-width="1"/>
+  <line x1="320" y1="156" x2="320" y2="220" stroke="#3F3F46" stroke-width="1"/>
+  <circle cx="320" cy="188" r="8" stroke="#10B981" stroke-width="1.5"/>
+  <!-- Robot 1 Left -->
+  <circle cx="176" cy="188" r="24" fill="#09090B" stroke="#FAFAFA" stroke-width="1.5"/>
+  <circle cx="176" cy="188" r="46" stroke="#27272A" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M176 188L244 166L284 180" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="244" cy="166" r="5" fill="#3B82F6"/>
+  <circle cx="284" cy="180" r="4" fill="#10B981"/>
+  <text x="150" y="248" fill="#A1A1AA" font-family="monospace" font-size="10">R01_SPOT</text>
+  <!-- Robot 2 Right -->
+  <circle cx="464" cy="188" r="24" fill="#09090B" stroke="#FAFAFA" stroke-width="1.5"/>
+  <circle cx="464" cy="188" r="46" stroke="#27272A" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M464 188L396 168L356 188" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="396" cy="168" r="5" fill="#3B82F6"/>
+  <circle cx="356" cy="188" r="4" fill="#10B981"/>
+  <text x="438" y="248" fill="#A1A1AA" font-family="monospace" font-size="10">R02_HANDLE</text>
+  <!-- Telemetry bar -->
+  <rect x="108" y="264" width="424" height="22" fill="#09090B" stroke="#27272A"/>
+  <text x="118" y="279" fill="#10B981" font-family="monospace" font-size="10">CYCLE: 38.4s | COLLISION: 0 | PAYLOAD: 185kg | INTERLOCK: OK</text>
+</svg>

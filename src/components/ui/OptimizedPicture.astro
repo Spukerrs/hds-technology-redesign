@@ -1,0 +1,56 @@
+---
+interface Props {
+  basePath: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+  imgClass?: string;
+  priority?: boolean;
+  sizes?: string;
+  smBasePath?: string;
+}
+
+const {
+  basePath,
+  alt,
+  width,
+  height,
+  class: className = '',
+  imgClass = 'block h-auto w-full object-cover',
+  priority = false,
+  sizes,
+  smBasePath,
+} = Astro.props;
+---
+
+<picture class={className}>
+  {
+    smBasePath && (
+      <>
+        <source
+          media="(max-width: 767px)"
+          srcset={`${smBasePath}.avif`}
+          type="image/avif"
+        />
+        <source
+          media="(max-width: 767px)"
+          srcset={`${smBasePath}.webp`}
+          type="image/webp"
+        />
+      </>
+    )
+  }
+  <source srcset={`${basePath}.avif`} type="image/avif" sizes={sizes} />
+  <source srcset={`${basePath}.webp`} type="image/webp" sizes={sizes} />
+  <img
+    src={`${basePath}.webp`}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : undefined}
+    class={imgClass}
+  />
+</picture>

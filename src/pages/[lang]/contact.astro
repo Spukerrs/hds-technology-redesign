@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactForm from '@/components/ui/ContactForm.tsx';
+import Badge from '@/components/ui/Badge.astro';
+import { getLocale, getLocalizedPath, useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'pt' } }];
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = useTranslations(lang);
+const canonicalPath = getLocalizedPath(lang, 'contact');
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://hds.cx';
+
+const services = (await getCollection('services', (e) => e.data.lang === lang))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({ code: s.data.code, title: s.data.shortTitle }));
+
+const alternates = [
+  { lang: 'es' as const, href: getLocalizedPath('es', 'contact') },
+  { lang: 'en' as const, href: getLocalizedPath('en', 'contact') },
+  { lang: 'pt' as const, href: getLocalizedPath('pt', 'contact') },
+  { lang: 'x-default' as const, href: getLocalizedPath('es', 'contact') },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${siteUrl}${getLocalizedPath(lang, 'home')}` },
+    { '@type': 'ListItem', position: 2, name: t.nav.contact, item: `${siteUrl}${canonicalPath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={t.contactPage.seoTitle}
+  description={t.contactPage.seoDescription}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+      <Badge variant="primary" class="mb-5">{t.contactPage.eyebrow}</Badge>
+      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+        {t.contactPage.title}
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569]">
+        {t.contactPage.subtitle}
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="space-y-6 lg:col-span-4">
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+          <h2 class="font-display text-xl font-semibold text-[#0F172A]">{t.contactPage.directChannels}</h2>
+          <dl class="mt-6 space-y-5 text-sm">
+            <div>
+              <dt class="font-mono text-xs uppercase text-[#64748B]">{t.site.phoneLabel}</dt>
+              <dd class="mt-1">
+                <a href="tel:+543515407482" class="text-base font-semibold text-[#0F172A] hover:text-[#2563EB]">
+                  +54 (351) 540 7482
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs uppercase text-[#64748B]">{t.site.emailLabel}</dt>
+              <dd class="mt-1">
+                <a href="mailto:info@hds.cx" class="text-base font-semibold text-[#0F172A] hover:text-[#2563EB]">
+                  info@hds.cx
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs uppercase text-[#64748B]">{t.site.locationLabel}</dt>
+              <dd class="mt-1 text-[#0F172A]">{t.site.locationValue}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs uppercase text-[#64748B]">{t.site.hoursLabel}</dt>
+              <dd class="mt-1 text-[#475569]">{t.site.hoursValue}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+          <h2 class="font-display text-2xl font-bold text-[#0F172A]">{t.contactPage.formTitle}</h2>
+          <p class="mt-2 mb-6 text-xs text-[#64748B]">{t.contactPage.formNote}</p>
+
+          <ContactForm client:load copy={t.contactPage.form} services={services} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

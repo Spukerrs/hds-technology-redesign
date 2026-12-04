@@ -1,0 +1,33 @@
+---
+translationKey: "cs-03-agv-intralogistics"
+lang: "es"
+order: 3
+code: "ARC-03"
+title: "Abastecimiento Autónomo AGV/AMR y Almacén Inteligente WMS/WES"
+sector: "Intralogística Industrial"
+summary: "Arquitectura referencial de sincronización entre almacén dinámico WMS/WES, flota de robots móviles AMR y estaciones de transferencia en borde de línea."
+challenge: "Eliminar congestión de autoelevadores en pasillos productivos y asegurar entrega just-in-sequence alineada al takt time de montaje."
+solution: "Modelado de flujos en Process Simulator, diseño de estaciones de carga y transferencia automática, e interoperabilidad directa WES ↔ PLC de línea."
+diagram: "intralogistics"
+isSimulated: true
+stack:
+  - "WMS / WES"
+  - "Flota AGV / AMR"
+  - "Process Simulator"
+  - "IoT & Sensórica"
+  - "Interfaz PLC"
+metrics:
+  - label: "Sincronización al takt"
+    value: "99.4%"
+  - label: "Tráfico manual en pasillo"
+    value: "-70%"
+  - label: "Trazabilidad de lote"
+    value: "100%"
+  - label: "Estaciones de carga"
+    value: "4 auto"
+---
+
+### Ecosistema Intralogístico Conectado
+1. **Modelado de Flujo:** Simulación de colas, puntos de transferencia y frecuencia de reposición en **Process Simulator**.
+2. **Orquestación WMS/WES:** Despacho automático de misiones según consumo real reportado por el PLC de cada estación.
+3. **Seguridad Operativa:** Zonas compartidas auditadas bajo estándares de Higiene y Seguridad Industrial.

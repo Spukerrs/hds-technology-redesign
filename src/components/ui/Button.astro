@@ -1,0 +1,50 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'inverted';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  ariaLabel?: string;
+  type?: 'button' | 'submit' | 'reset';
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  ariaLabel,
+  type = 'button',
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] min-h-[44px]';
+
+const variants = {
+  // #2563EB background with #FFFFFF text = 5.17:1 WCAG AA contrast
+  primary: 'bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-sm border border-[#1D4ED8]/20',
+  // Clean white outline button on light surface
+  secondary: 'bg-white text-[#0F172A] hover:bg-[#F8FAFC] border border-[#CBD5E1] shadow-xs',
+  ghost: 'bg-transparent text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A] border border-transparent',
+  // White button for electric-blue CTA section
+  inverted: 'bg-white text-[#1D4ED8] hover:bg-[#F8FAFC] border border-white shadow-sm font-semibold',
+};
+
+const sizes = {
+  sm: 'px-3.5 py-2 text-sm',
+  md: 'px-5 py-2.5 text-sm sm:text-base',
+  lg: 'px-6 py-3 text-base',
+};
+---
+
+{
+  href ? (
+    <a href={href} aria-label={ariaLabel} class:list={[base, variants[variant], sizes[size], className]}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} aria-label={ariaLabel} class:list={[base, variants[variant], sizes[size], className]}>
+      <slot />
+    </button>
+  )
+}

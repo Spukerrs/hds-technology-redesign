@@ -1,0 +1,148 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TechnicalBlueprint from '@/components/services/TechnicalBlueprint.astro';
+import ArchitectureMetrics from '@/components/portfolio/ArchitectureMetrics.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import { extractSlug, getLocalizedPath, useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+export async function getStaticPaths() {
+  const allCases = await getCollection('case-studies');
+  return allCases.map((entry) => ({
+    params: {
+      lang: entry.data.lang,
+      slug: extractSlug(entry.id),
+    },
+    props: {
+      entry,
+      allCases,
+    },
+  }));
+}
+
+const { entry, allCases } = Astro.props;
+const lang: Locale = entry.data.lang;
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+
+const slug = extractSlug(entry.id);
+const canonicalPath = getLocalizedPath(lang, 'portfolio', slug);
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://hds.cx';
+
+const siblingMap = new Map<Locale, string>();
+for (const item of allCases) {
+  if (item.data.translationKey === entry.data.translationKey) {
+    siblingMap.set(item.data.lang, extractSlug(item.id));
+  }
+}
+
+const alternates = [
+  { lang: 'es' as const, href: getLocalizedPath('es', 'portfolio', siblingMap.get('es') ?? slug) },
+  { lang: 'en' as const, href: getLocalizedPath('en', 'portfolio', siblingMap.get('en') ?? slug) },
+  { lang: 'pt' as const, href: getLocalizedPath('pt', 'portfolio', siblingMap.get('pt') ?? slug) },
+  { lang: 'x-default' as const, href: getLocalizedPath('es', 'portfolio', siblingMap.get('es') ?? slug) },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${siteUrl}${getLocalizedPath(lang, 'home')}` },
+    { '@type': 'ListItem', position: 2, name: t.nav.portfolio, item: `${siteUrl}${getLocalizedPath(lang, 'portfolio')}` },
+    { '@type': 'ListItem', position: 3, name: entry.data.code, item: `${siteUrl}${canonicalPath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} | HDS Technology S.R.L.`}
+  description={entry.data.summary}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-xs text-[#64748B]">
+        <a href={getLocalizedPath(lang, 'home')} class="hover:text-[#0F172A]">{t.nav.home}</a>
+        <span aria-hidden="true">/</span>
+        <a href={getLocalizedPath(lang, 'portfolio')} class="hover:text-[#0F172A]">{t.nav.portfolio}</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-semibold text-[#1D4ED8]">{entry.data.code}</span>
+      </nav>
+
+      <div class="mb-4 flex flex-wrap items-center gap-2.5">
+        <Badge variant="primary">{entry.data.code} · {entry.data.sector}</Badge>
+        <Badge variant="outline">{t.portfolioPage.simulatedBadge}</Badge>
+      </div>
+
+      <h1 class="max-w-4xl font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+        {entry.data.title}
+      </h1>
+      <p class="mt-5 max-w-3xl text-lg leading-relaxed text-[#475569]">{entry.data.summary}</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-14">
+    <div class="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-7">
+          <TechnicalBlueprint
+            diagram={entry.data.diagram}
+            priority={true}
+            alt={entry.data.title}
+            caption={`${entry.data.code} // ${entry.data.sector}`}
+          />
+        </div>
+        <div class="space-y-6 lg:col-span-5">
+          <div>
+            <h2 class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+              {t.portfolioPage.impactLabel}
+            </h2>
+            <ArchitectureMetrics metrics={entry.data.metrics} columns={2} />
+          </div>
+
+          <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">Stack</h2>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {
+                entry.data.stack.map((item) => (
+                  <li class="rounded-md border border-[#E2E8F0] bg-white px-3 py-1 font-mono text-xs text-[#0F172A]">
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8">
+          <h2 class="font-display text-xl font-semibold text-[#0F172A]">{t.portfolioPage.challengeLabel}</h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#475569]">{entry.data.challenge}</p>
+        </div>
+        <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8">
+          <h2 class="font-display text-xl font-semibold text-[#0F172A]">{t.portfolioPage.architectureLabel}</h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#475569]">{entry.data.solution}</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8 text-base leading-relaxed text-[#475569] [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#0F172A] [&_strong]:text-[#0F172A] [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:space-y-2.5 [&_ol]:pl-5">
+        <Content />
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <Button href={getLocalizedPath(lang, 'contact')} variant="primary">
+          {t.home.ctaBannerButton}
+        </Button>
+        <Button href={getLocalizedPath(lang, 'portfolio')} variant="secondary">
+          {t.portfolioPage.backToPortfolio}
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

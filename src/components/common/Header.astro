@@ -1,0 +1,272 @@
+---
+import { getCollection } from 'astro:content';
+import { extractSlug, getLocalizedPath, useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import type { AlternateLink } from './SEOHead.astro';
+
+interface Props {
+  lang: Locale;
+  alternates: AlternateLink[];
+  currentPath: string;
+}
+
+const { lang, alternates, currentPath } = Astro.props;
+const t = useTranslations(lang);
+
+const services = (await getCollection('services', (entry) => entry.data.lang === lang)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const homeHref = getLocalizedPath(lang, 'home');
+const companyHref = getLocalizedPath(lang, 'company');
+const servicesHref = getLocalizedPath(lang, 'services');
+const portfolioHref = getLocalizedPath(lang, 'portfolio');
+const newsHref = getLocalizedPath(lang, 'news');
+const contactHref = getLocalizedPath(lang, 'contact');
+
+const isCurrent = (target: string) => currentPath === target;
+const isServicesSection = currentPath.startsWith(servicesHref);
+---
+
+<header class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a
+      href={homeHref}
+      aria-label="HDS Technology S.R.L."
+      class="inline-flex min-h-[44px] items-center gap-3 rounded pr-2 transition-opacity hover:opacity-90"
+    >
+      <img
+        src="/images/brand/logo-hds.svg"
+        alt="HDS Technology S.R.L."
+        width="143"
+        height="40"
+        decoding="sync"
+        class="h-9 w-auto shrink-0"
+      />
+    </a>
+
+    <!-- Centered Desktop Navigation (mirrors SalesPro reference layout) -->
+    <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+      <a
+        href={homeHref}
+        aria-current={isCurrent(homeHref) ? 'page' : undefined}
+        class:list={[
+          'inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+          isCurrent(homeHref)
+            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+        ]}
+      >
+        {t.nav.home}
+      </a>
+
+      <a
+        href={companyHref}
+        aria-current={isCurrent(companyHref) ? 'page' : undefined}
+        class:list={[
+          'inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+          isCurrent(companyHref)
+            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+        ]}
+      >
+        {t.nav.company}
+      </a>
+
+      <!-- High-contrast opaque white dropdown covering ALL 10 services -->
+      <div class="relative" data-dropdown>
+        <button
+          type="button"
+          id="services-menu-button"
+          aria-expanded="false"
+          aria-controls="services-menu-panel"
+          class:list={[
+            'inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+            isServicesSection
+              ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+              : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+          ]}
+        >
+          <span>{t.nav.services}</span>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="transition-transform duration-150" data-chevron>
+            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div
+          id="services-menu-panel"
+          hidden
+          class="absolute left-1/2 top-full mt-2 w-[660px] -translate-x-1/2 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xl"
+        >
+          <div class="mb-3 flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
+            <span class="font-mono text-xs font-semibold text-[#1D4ED8]">10 AREAS // ENGINEERING MATRIX</span>
+            <a
+              href={servicesHref}
+              class="text-xs font-semibold text-[#0F172A] underline decoration-[#2563EB] underline-offset-4 hover:text-[#1D4ED8]"
+            >
+              {t.nav.allServices}
+            </a>
+          </div>
+          <ul class="grid grid-cols-2 gap-1.5">
+            {
+              services.map((srv) => (
+                <li>
+                  <a
+                    href={getLocalizedPath(lang, 'services', extractSlug(srv.id))}
+                    class="flex items-start gap-2.5 rounded-lg border border-transparent p-2 text-left transition-colors hover:border-[#E2E8F0] hover:bg-[#F8FAFC]"
+                  >
+                    <span class="mt-0.5 font-mono text-[11px] font-semibold text-[#1D4ED8]">{srv.data.code}</span>
+                    <span class="text-sm font-medium leading-snug text-[#0F172A]">{srv.data.shortTitle}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <a
+        href={portfolioHref}
+        aria-current={currentPath.startsWith(portfolioHref) ? 'page' : undefined}
+        class:list={[
+          'inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+          currentPath.startsWith(portfolioHref)
+            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+        ]}
+      >
+        {t.nav.portfolio}
+      </a>
+
+      <a
+        href={newsHref}
+        aria-current={currentPath.startsWith(newsHref) ? 'page' : undefined}
+        class:list={[
+          'inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+          currentPath.startsWith(newsHref)
+            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+            : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]',
+        ]}
+      >
+        {t.nav.news}
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <LanguageSwitcher lang={lang} alternates={alternates} label={t.nav.languageLabel} />
+
+      <a
+        href={contactHref}
+        class="hidden min-h-[40px] items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#1D4ED8] sm:inline-flex"
+      >
+        {t.nav.contact}
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+        aria-label={t.nav.openMenu}
+        data-open-label={t.nav.openMenu}
+        data-close-label={t.nav.closeMenu}
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9] lg:hidden"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Panel -->
+  <div id="mobile-menu-drawer" hidden class="border-t border-[#E2E8F0] bg-white px-4 py-5 lg:hidden">
+    <nav aria-label="Mobile" class="space-y-2">
+      <a href={homeHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]">
+        {t.nav.home}
+      </a>
+      <a href={companyHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]">
+        {t.nav.company}
+      </a>
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="font-mono text-xs font-semibold text-[#1D4ED8]">{t.nav.services} (10)</span>
+          <a href={servicesHref} class="text-xs font-semibold text-[#0F172A] underline">{t.nav.allServices}</a>
+        </div>
+        <ul class="grid grid-cols-1 gap-1 sm:grid-cols-2">
+          {
+            services.map((srv) => (
+              <li>
+                <a
+                  href={getLocalizedPath(lang, 'services', extractSlug(srv.id))}
+                  class="flex items-center gap-2 rounded px-2 py-1.5 text-sm text-[#475569] hover:bg-white hover:text-[#0F172A]"
+                >
+                  <span class="font-mono text-[11px] font-semibold text-[#1D4ED8]">{srv.data.code}</span>
+                  <span>{srv.data.shortTitle}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <a href={portfolioHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]">
+        {t.nav.portfolio}
+      </a>
+      <a href={newsHref} class="block rounded-lg px-3 py-2.5 text-base font-medium text-[#0F172A] hover:bg-[#F8FAFC]">
+        {t.nav.news}
+      </a>
+      <a href={contactHref} class="mt-3 flex min-h-[44px] items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-base font-medium text-white">
+        {t.nav.contact}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('services-menu-button');
+    const panel = document.getElementById('services-menu-panel');
+    const mobileBtn = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-menu-drawer');
+
+    if (btn && panel) {
+      const chevron = btn.querySelector('[data-chevron]');
+      const toggleDropdown = (open) => {
+        btn.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+        if (chevron) chevron.style.transform = open ? 'rotate(180deg)' : '';
+      };
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropdown(panel.hidden);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) {
+          toggleDropdown(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !panel.hidden) {
+          toggleDropdown(false);
+          btn.focus();
+        }
+      });
+    }
+
+    if (mobileBtn && mobileDrawer) {
+      mobileBtn.addEventListener('click', () => {
+        const opening = mobileDrawer.hidden;
+        mobileDrawer.hidden = !opening;
+        mobileBtn.setAttribute('aria-expanded', String(opening));
+        mobileBtn.setAttribute(
+          'aria-label',
+          opening ? mobileBtn.dataset.closeLabel || 'Close menu' : mobileBtn.dataset.openLabel || 'Open menu'
+        );
+      });
+    }
+  })();
+</script>

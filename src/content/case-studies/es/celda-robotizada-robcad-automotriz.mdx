@@ -1,0 +1,33 @@
+---
+translationKey: "cs-01-robotic-cell"
+lang: "es"
+order: 1
+code: "ARC-01"
+title: "Celda Robotizada Multi-Modelo Validada en Robcad"
+sector: "Automotriz Tier-1 (Carrocería)"
+summary: "Arquitectura referencial de integración de 2 robots industriales con pinza servoasistida, simulación previa en Robcad y calibración dimensional con Romer Absolute Arm."
+challenge: "Incorporar un nuevo subconjunto estructural sin ampliar la ventana de parada de línea ni generar colisiones entre manipuladores en espacio confinado."
+solution: "Modelado cinemático completo en Robcad, verificación de payload/inercia en muñeca, programación offline (OLP) y homologación geométrica de utillajes con Romer Arm en línea."
+diagram: "robotics"
+isSimulated: true
+stack:
+  - "Siemens Robcad"
+  - "KUKA / ABB OLP"
+  - "Romer Absolute Arm"
+  - "Safety PLC"
+  - "PROFINET"
+metrics:
+  - label: "Tiempo de ciclo simulado"
+    value: "38.4 s"
+  - label: "Colisiones en puesta en marcha"
+    value: "0"
+  - label: "Reducción de parada en planta"
+    value: "-42%"
+  - label: "Repetibilidad geométrica"
+    value: "±0.02 mm"
+---
+
+### Arquitectura Técnica del Proyecto Referencial
+1. **Ingeniería Virtual (Robcad + Catia®):** Definición de envolventes seguras, zonas de exclusión mutua entre robots R01/R02 y cálculo dinámico de momento de inercia.
+2. **Fabricación e Integración Mecánica:** Mecanizado de dispositivos de sujeción en Córdoba y verificación dimensional previa a despacho.
+3. **Puesta en Marcha Asistida:** Carga de trayectorias offline, ajuste fino de TCP y validación final mediante brazo portátil **Romer Absolute Arm**.

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <rect width="640" height="360" fill="#111116"/>
+  <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360" stroke="#27272A" stroke-width="0.75"/>
+  <rect x="24" y="24" width="592" height="312" stroke="#3F3F46" stroke-width="1"/>
+  <text x="42" y="50" fill="#60A5FA" font-family="monospace" font-size="11">METROLOGY // ROMER ABSOLUTE ARM &amp; LASER TRACKER</text>
+  <!-- Datum / CAD Mesh -->
+  <polygon points="360,110 520,130 500,250 340,230" fill="#16161D" stroke="#FAFAFA" stroke-width="1.5"/>
+  <line x1="360" y1="110" x2="500" y2="250" stroke="#27272A"/>
+  <line x1="520" y1="130" x2="340" y2="230" stroke="#27272A"/>
+  <!-- Probe points -->
+  <circle cx="386" cy="145" r="4" fill="#10B981"/>
+  <circle cx="445" cy="168" r="4" fill="#10B981"/>
+  <circle cx="482" cy="204" r="4" fill="#3B82F6"/>
+  <!-- Articulated Arm / Tracker -->
+  <rect x="86" y="220" width="60" height="24" fill="#09090B" stroke="#FAFAFA" stroke-width="1.5"/>
+  <path d="M116 220L178 134L276 156L386 145" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="178" cy="134" r="6" fill="#09090B" stroke="#FAFAFA" stroke-width="2"/>
+  <circle cx="276" cy="156" r="6" fill="#09090B" stroke="#FAFAFA" stroke-width="2"/>
+  <!-- Laser ray -->
+  <line x1="116" y1="220" x2="445" y2="168" stroke="#10B981" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- GD&T Box -->
+  <rect x="64" y="272" width="512" height="40" fill="#09090B" stroke="#27272A"/>
+  <text x="82" y="296" fill="#10B981" font-family="monospace" font-size="11">GD&amp;T Δ: ±0.018mm | CAD COMP: PASS | VOLUMETRIC TRACEABILITY: ISO 10360</text>
+</svg>

@@ -1,0 +1,33 @@
+---
+translationKey: "cs-01-robotic-cell"
+lang: "en"
+order: 1
+code: "ARC-01"
+title: "Multi-Model Robotic Welding Cell Validated in Robcad"
+sector: "Tier-1 Automotive (Body-in-White)"
+summary: "Reference integration architecture combining dual industrial robots, Robcad kinematic OLP simulation, and shop-floor dimensional qualification via Romer Absolute Arm."
+challenge: "Introduce a new structural sub-assembly into an existing tight-footprint station without extending the plant shutdown window or risking robot collisions."
+solution: "Full kinematic modeling in Robcad, wrist payload/inertia verification, offline programming (OLP), and on-line jig certification with Romer Absolute Arm."
+diagram: "robotics"
+isSimulated: true
+stack:
+  - "Siemens Robcad"
+  - "KUKA / ABB OLP"
+  - "Romer Absolute Arm"
+  - "Safety PLC"
+  - "PROFINET"
+metrics:
+  - label: "Validated cycle time"
+    value: "38.4 s"
+  - label: "Commissioning collisions"
+    value: "0"
+  - label: "Shutdown window reduction"
+    value: "-42%"
+  - label: "Fixture repeatability"
+    value: "±0.02 mm"
+---
+
+### Reference Architecture Breakdown
+1. **Virtual Engineering (Robcad + Catia®):** Mutual interference zone interlocking between R01/R02 and dynamic wrist inertia validation.
+2. **Mechanical Fabrication:** Precision-machined clamping fixtures inspected prior to plant delivery.
+3. **Assisted Commissioning:** OLP path deployment, TCP calibration, and GD&T sign-off using the portable **Romer Absolute Arm**.

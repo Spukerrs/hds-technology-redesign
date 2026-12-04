@@ -1,0 +1,253 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import type { Locale } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+
+const copyByLocale: Record<
+  Locale,
+  {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    stages: Array<{
+      dot: string;
+      name: string;
+      count: string;
+      code: string;
+      items: Array<{ code: string; title: string; meta: string }>;
+    }>;
+  }
+> = {
+  es: {
+    eyebrow: 'FLUJO DE INGENIERÍA INTEGRAL',
+    title: 'Todo su proyecto industrial bajo un único flujo',
+    subtitle:
+      'Desde la simulación cinemática CAD hasta la programación PLC, robótica y certificación dimensional en planta.',
+    stages: [
+      {
+        dot: 'bg-[#64748B]',
+        name: 'Diseño CAD',
+        count: '01',
+        code: 'Catia · AutoCAD',
+        items: [
+          { code: 'CAD', title: 'Modelado 3D / 2D', meta: 'Process Simulator' },
+          { code: 'SIM', title: 'Estudio de flujos', meta: 'Balanceo de línea' },
+        ],
+      },
+      {
+        dot: 'bg-[#2563EB]',
+        name: 'Mecánica',
+        count: '02',
+        code: 'CNC · Montaje',
+        items: [
+          { code: 'FAB', title: 'Mecanizado CNC', meta: 'Córdoba, AR' },
+          { code: 'INS', title: 'Obra & Pórticos', meta: 'Redes neumáticas' },
+        ],
+      },
+      {
+        dot: 'bg-[#F59E0B]',
+        name: 'PLC & Control',
+        count: '03',
+        code: 'Offline & Planta',
+        items: [
+          { code: 'PLC', title: 'Migración Legacy', meta: 'TIA / Studio 5000' },
+          { code: 'AUT', title: 'Tableros BT/MT', meta: 'Modo mantenimiento' },
+        ],
+      },
+      {
+        dot: 'bg-[#7C3AED]',
+        name: 'Robótica & AGV',
+        count: '04',
+        code: 'Robcad · WMS',
+        items: [
+          { code: 'ROB', title: 'Celdas Robotizadas', meta: 'Trayectorias OLP' },
+          { code: 'AGV', title: 'Flotas AGV / AMR', meta: 'WMS / WES sincronizado' },
+        ],
+      },
+      {
+        dot: 'bg-[#10B981]',
+        name: 'Certificación',
+        count: '05',
+        code: 'Romer · Fluke',
+        items: [
+          { code: 'MET', title: 'Romer & Tracker', meta: 'Tolerancias GD&T' },
+          { code: 'NET', title: 'Fluke & PAT / EHS', meta: 'Liberación en línea' },
+        ],
+      },
+    ],
+  },
+  en: {
+    eyebrow: 'END-TO-END ENGINEERING PIPELINE',
+    title: 'See your entire industrial lifecycle at a glance',
+    subtitle:
+      'From CAD kinematic simulation through CNC manufacturing, PLC migration, robotics, and certified plant commissioning.',
+    stages: [
+      {
+        dot: 'bg-[#64748B]',
+        name: 'CAD Design',
+        count: '01',
+        code: 'Catia · AutoCAD',
+        items: [
+          { code: 'CAD', title: '3D / 2D Modeling', meta: 'Process Simulator' },
+          { code: 'SIM', title: 'Flow Validation', meta: 'Line balancing' },
+        ],
+      },
+      {
+        dot: 'bg-[#2563EB]',
+        name: 'Mechanical',
+        count: '02',
+        code: 'CNC · Plant',
+        items: [
+          { code: 'FAB', title: 'CNC Machining', meta: 'Córdoba, AR' },
+          { code: 'INS', title: 'Structural Setup', meta: 'Pneumatic grids' },
+        ],
+      },
+      {
+        dot: 'bg-[#F59E0B]',
+        name: 'PLC & Control',
+        count: '03',
+        code: 'Offline & Field',
+        items: [
+          { code: 'PLC', title: 'PLC Migration', meta: 'TIA / Studio 5000' },
+          { code: 'AUT', title: 'Control Panels', meta: 'Maintenance mode' },
+        ],
+      },
+      {
+        dot: 'bg-[#7C3AED]',
+        name: 'Robotics & AGV',
+        count: '04',
+        code: 'Robcad · WMS',
+        items: [
+          { code: 'ROB', title: 'Robotic Cells', meta: 'OLP trajectories' },
+          { code: 'AGV', title: 'AGV / AMR Fleets', meta: 'WMS / WES synced' },
+        ],
+      },
+      {
+        dot: 'bg-[#10B981]',
+        name: 'Certification',
+        count: '05',
+        code: 'Romer · Fluke',
+        items: [
+          { code: 'MET', title: 'Romer & Tracker', meta: 'GD&T verification' },
+          { code: 'NET', title: 'Fluke & Grounding', meta: 'Line sign-off' },
+        ],
+      },
+    ],
+  },
+  pt: {
+    eyebrow: 'FLUXO DE ENGENHARIA INTEGRAL',
+    title: 'Todo o seu projeto industrial em um único fluxo',
+    subtitle:
+      'Da simulação cinemática em CAD até a programação CLP, robótica e certificação dimensional na linha.',
+    stages: [
+      {
+        dot: 'bg-[#64748B]',
+        name: 'Projeto CAD',
+        count: '01',
+        code: 'Catia · AutoCAD',
+        items: [
+          { code: 'CAD', title: 'Modelagem 3D / 2D', meta: 'Process Simulator' },
+          { code: 'SIM', title: 'Estudo de fluxos', meta: 'Balanceamento' },
+        ],
+      },
+      {
+        dot: 'bg-[#2563EB]',
+        name: 'Mecânica',
+        count: '02',
+        code: 'CNC · Montagem',
+        items: [
+          { code: 'FAB', title: 'Usinagem CNC', meta: 'Córdoba, AR' },
+          { code: 'INS', title: 'Obra & Pórticos', meta: 'Redes pneumáticas' },
+        ],
+      },
+      {
+        dot: 'bg-[#F59E0B]',
+        name: 'CLP & Controle',
+        count: '03',
+        code: 'Offline & Planta',
+        items: [
+          { code: 'PLC', title: 'Migração Legacy', meta: 'TIA / Studio 5000' },
+          { code: 'AUT', title: 'Painéis BT/MT', meta: 'Modo manutenção' },
+        ],
+      },
+      {
+        dot: 'bg-[#7C3AED]',
+        name: 'Robótica & AGV',
+        count: '04',
+        code: 'Robcad · WMS',
+        items: [
+          { code: 'ROB', title: 'Células Robotizadas', meta: 'Trajetórias OLP' },
+          { code: 'AGV', title: 'Frotas AGV / AMR', meta: 'WMS / WES' },
+        ],
+      },
+      {
+        dot: 'bg-[#10B981]',
+        name: 'Certificação',
+        count: '05',
+        code: 'Romer · Fluke',
+        items: [
+          { code: 'MET', title: 'Romer & Tracker', meta: 'Tolerâncias GD&T' },
+          { code: 'NET', title: 'Fluke & PAT / EHS', meta: 'Liberação final' },
+        ],
+      },
+    ],
+  },
+};
+
+const c = copyByLocale[lang];
+---
+
+<section class="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div data-reveal class="mx-auto max-w-2xl text-center">
+      <Badge variant="primary" class="mb-4">{c.eyebrow}</Badge>
+      <h2 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+        {c.title}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-[#475569]">
+        {c.subtitle}
+      </p>
+    </div>
+
+    <!-- 5-Stage Kanban Engineering Board (mirrors SalesPro visual pipeline) -->
+    <div data-reveal class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        c.stages.map((stage) => (
+          <div class="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class:list={['h-2.5 w-2.5 rounded-full', stage.dot]} aria-hidden="true" />
+                <span class="font-display text-sm font-semibold text-[#0F172A]">{stage.name}</span>
+              </div>
+              <span class="rounded bg-[#F1F5F9] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#475569]">
+                {stage.count}
+              </span>
+            </div>
+            <p class="mt-1 font-mono text-xs text-[#64748B]">{stage.code}</p>
+
+            <div class="mt-3 space-y-2.5">
+              {stage.items.map((item) => (
+                <div class="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] font-mono text-[10px] font-bold text-[#1D4ED8]">
+                      {item.code}
+                    </span>
+                    <div class="min-w-0">
+                      <div class="truncate text-xs font-semibold text-[#0F172A]">{item.title}</div>
+                      <div class="truncate text-[11px] text-[#64748B]">{item.meta}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

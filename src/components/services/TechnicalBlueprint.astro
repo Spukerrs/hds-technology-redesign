@@ -1,0 +1,57 @@
+---
+import type { DiagramKey } from '@/assets/svg/service-icons';
+
+import metrologyDiagram from '@/assets/diagrams/metrology-romer.svg?url';
+import safetyDiagram from '@/assets/diagrams/safety-ehs.svg?url';
+import intralogisticsDiagram from '@/assets/diagrams/intralogistics-agv.svg?url';
+import installationsDiagram from '@/assets/diagrams/installations-plant.svg?url';
+import simulationDiagram from '@/assets/diagrams/simulation-cad.svg?url';
+import automationDiagram from '@/assets/diagrams/automation-cell.svg?url';
+import mechanicalDiagram from '@/assets/diagrams/mechanical-3d.svg?url';
+import plcDiagram from '@/assets/diagrams/plc-architecture.svg?url';
+import roboticsDiagram from '@/assets/diagrams/robcad-robotics.svg?url';
+import networksDiagram from '@/assets/diagrams/fluke-networks.svg?url';
+
+interface Props {
+  diagram: DiagramKey;
+  alt: string;
+  caption?: string;
+  priority?: boolean;
+  class?: string;
+}
+
+const diagramMap: Record<DiagramKey, string> = {
+  metrology: metrologyDiagram,
+  safety: safetyDiagram,
+  intralogistics: intralogisticsDiagram,
+  installations: installationsDiagram,
+  simulation: simulationDiagram,
+  automation: automationDiagram,
+  mechanical: mechanicalDiagram,
+  plc: plcDiagram,
+  robotics: roboticsDiagram,
+  networks: networksDiagram,
+};
+
+const { diagram, alt, caption, priority = false, class: className = '' } = Astro.props;
+const src = diagramMap[diagram];
+---
+
+<figure class:list={['overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#0F172A] shadow-xs', className]}>
+  <img
+    src={src}
+    alt={alt}
+    width="640"
+    height="360"
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+    class="block aspect-video w-full h-auto object-cover"
+  />
+  {
+    caption && (
+      <figcaption class="border-t border-[#1E293B] bg-[#0F172A] px-4 py-2.5 font-mono text-xs text-[#CBD5E1]">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

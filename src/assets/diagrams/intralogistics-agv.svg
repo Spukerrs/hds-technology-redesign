@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <rect width="640" height="360" fill="#111116"/>
+  <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360" stroke="#27272A" stroke-width="0.75"/>
+  <rect x="24" y="24" width="592" height="312" stroke="#3F3F46"/>
+  <text x="42" y="50" fill="#60A5FA" font-family="monospace" font-size="11">INTRALOGISTICS // WMS/WES &amp; AGV/AMR FLEET ROUTING</text>
+  <!-- Smart Rack AS/RS -->
+  <rect x="64" y="84" width="120" height="148" fill="#16161D" stroke="#FAFAFA" stroke-width="1.5"/>
+  <line x1="64" y1="120" x2="184" y2="120" stroke="#3F3F46"/>
+  <line x1="64" y1="156" x2="184" y2="156" stroke="#3F3F46"/>
+  <line x1="64" y1="192" x2="184" y2="192" stroke="#3F3F46"/>
+  <text x="76" y="106" fill="#60A5FA" font-family="monospace" font-size="10">AS/RS BAY 01</text>
+  <!-- AGV Path -->
+  <path d="M184 158H330V212H456" stroke="#3B82F6" stroke-width="2.5" stroke-dasharray="8 4"/>
+  <rect x="278" y="138" width="52" height="38" rx="4" fill="#09090B" stroke="#10B981" stroke-width="2"/>
+  <text x="288" y="161" fill="#10B981" font-family="monospace" font-size="10">AMR-04</text>
+  <!-- Line Feeding Station -->
+  <rect x="456" y="168" width="120" height="84" fill="#16161D" stroke="#FAFAFA" stroke-width="1.5"/>
+  <text x="468" y="196" fill="#FAFAFA" font-family="monospace" font-size="10">LINE FEED POINT</text>
+  <text x="468" y="218" fill="#10B981" font-family="monospace" font-size="10">JUST-IN-SEQUENCE</text>
+  <!-- WMS Box -->
+  <rect x="240" y="76" width="160" height="44" fill="#09090B" stroke="#60A5FA"/>
+  <text x="258" y="102" fill="#FAFAFA" font-family="monospace" font-size="11">WMS / WES FLEET</text>
+  <!-- Footer -->
+  <rect x="64" y="268" width="512" height="42" fill="#09090B" stroke="#27272A"/>
+  <text x="82" y="294" fill="#A1A1AA" font-family="monospace" font-size="11">TAKT SYNC: 99.4% | DOCK-TO-LINE: AUTONOMOUS | CHARGE STATIONS: 4</text>
+</svg>

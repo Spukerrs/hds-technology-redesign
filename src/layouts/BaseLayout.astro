@@ -1,0 +1,164 @@
+---
+import '@/styles/global.css';
+import SEOHead, { type AlternateLink } from '@/components/common/SEOHead.astro';
+import Header from '@/components/common/Header.astro';
+import Footer from '@/components/common/Footer.astro';
+import { localeLabels, type Locale } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+  canonicalPath: string;
+  alternates: AlternateLink[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  extraSchemas?: Array<Record<string, unknown>>;
+}
+
+const props = Astro.props;
+const t = useTranslations(props.lang);
+---
+
+<!doctype html>
+<html lang={localeLabels[props.lang].htmlLang}>
+  <head>
+    <SEOHead
+      title={props.title}
+      description={props.description}
+      lang={props.lang}
+      canonicalPath={props.canonicalPath}
+      alternates={props.alternates}
+      noindex={props.noindex}
+      ogType={props.ogType}
+      extraSchemas={props.extraSchemas}
+    />
+  </head>
+  <body class="bg-white text-[#0F172A] antialiased selection:bg-[#2563EB] selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+    >
+      {t.nav.skipToContent}
+    </a>
+
+    <Header lang={props.lang} alternates={props.alternates} currentPath={props.canonicalPath} />
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer lang={props.lang} />
+
+    <script is:inline>
+      (function () {
+        const prefersReduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Progressive below-the-fold scroll reveals (Hero never hidden; fast scroll safe)
+        if (!prefersReduced && 'IntersectionObserver' in window) {
+          const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+          const vh = window.innerHeight || 800;
+          const pending = [];
+
+          for (const el of revealEls) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top > vh * 0.94) {
+              el.classList.add('hds-reveal-pending');
+              pending.push(el);
+            }
+          }
+
+          if (pending.length) {
+            const revealEl = (el) => {
+              el.classList.add('is-visible');
+            };
+
+            const io = new IntersectionObserver(
+              (entries) => {
+                for (const entry of entries) {
+                  if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                    revealEl(entry.target);
+                    io.unobserve(entry.target);
+                  }
+                }
+              },
+              { rootMargin: '0px 0px -30px 0px', threshold: 0.04 }
+            );
+
+            for (const el of pending) io.observe(el);
+
+            // Safety flush on scroll end for ultra-fast jumps
+            let scrollTimer = 0;
+            window.addEventListener(
+              'scroll',
+              () => {
+                window.clearTimeout(scrollTimer);
+                scrollTimer = window.setTimeout(() => {
+                  const limit = (window.innerHeight || 800) * 1.05;
+                  for (const el of pending) {
+                    if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < limit) {
+                      revealEl(el);
+                      io.unobserve(el);
+                    }
+                  }
+                }, 120);
+              },
+              { passive: true }
+            );
+          }
+        }
+
+        // 2. Cursor-following subtle spotlight on dark cards (fine pointer only)
+        const hasFinePointer =
+          window.matchMedia && window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+        if (!prefersReduced && hasFinePointer) {
+          let activeCard = null;
+          let rafPending = false;
+          let lastX = 0;
+          let lastY = 0;
+
+          const updateSpotlight = () => {
+            rafPending = false;
+            if (!activeCard) return;
+            const rect = activeCard.getBoundingClientRect();
+            activeCard.style.setProperty('--mx', `${lastX - rect.left}px`);
+            activeCard.style.setProperty('--my', `${lastY - rect.top}px`);
+            activeCard.style.setProperty('--spotlight-opacity', '1');
+          };
+
+          document.addEventListener(
+            'pointermove',
+            (e) => {
+              const card = e.target instanceof Element ? e.target.closest('.hds-spotlight') : null;
+              if (activeCard && activeCard !== card) {
+                activeCard.style.setProperty('--spotlight-opacity', '0');
+              }
+              activeCard = card;
+              if (!activeCard) return;
+              lastX = e.clientX;
+              lastY = e.clientY;
+              if (!rafPending) {
+                rafPending = true;
+                window.requestAnimationFrame(updateSpotlight);
+              }
+            },
+            { passive: true }
+          );
+
+          document.addEventListener(
+            'pointerleave',
+            () => {
+              if (activeCard) {
+                activeCard.style.setProperty('--spotlight-opacity', '0');
+                activeCard = null;
+              }
+            },
+            { passive: true }
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>

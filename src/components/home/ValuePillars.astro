@@ -1,0 +1,62 @@
+---
+import OptimizedPicture from '@/components/ui/OptimizedPicture.astro';
+import { useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const pillarImages = [
+  {
+    basePath: '/images/home/pillar-cad',
+    alt: 'Ingeniero de HDS Technology realizando diseño y simulación CAD 3D en planta',
+  },
+  {
+    basePath: '/images/home/pillar-robotics',
+    alt: 'Celda robotizada multipunto para ensamblaje de carrocerías automotrices',
+  },
+  {
+    basePath: '/images/home/pillar-metrology',
+    alt: 'Especialista de HDS realizando metrología dimensional con brazo portátil Romer Absolute Arm',
+  },
+];
+---
+
+<section class="border-b border-[#E2E8F0] bg-[#F8FAFC] pb-16 pt-2 sm:pb-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        t.home.pillars.map((pillar, idx) => {
+          const media = pillarImages[idx] ?? pillarImages[0];
+          return (
+            <article
+              data-reveal
+              class="hds-spotlight group flex h-full flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-colors hover:border-[#93C5FD]"
+            >
+              <div class="overflow-hidden border-b border-[#E2E8F0] bg-[#F1F5F9]">
+                <OptimizedPicture
+                  basePath={media.basePath}
+                  alt={media.alt}
+                  width={640}
+                  height={360}
+                  imgClass="aspect-video w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <span class="inline-flex w-fit items-center rounded-md bg-[#EFF6FF] px-2.5 py-1 font-mono text-xs font-semibold text-[#1D4ED8]">
+                  {pillar.tag}
+                </span>
+                <h3 class="mt-3 font-display text-lg font-semibold text-[#0F172A]">{pillar.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#475569]">{pillar.description}</p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

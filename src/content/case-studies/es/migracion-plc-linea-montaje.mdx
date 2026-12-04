@@ -1,0 +1,33 @@
+---
+translationKey: "cs-02-plc-migration"
+lang: "es"
+order: 2
+code: "ARC-02"
+title: "Migración de PLC Legacy a Arquitectura Redundante con Modo Remoto"
+sector: "Autopartistas y Líneas de Ensamblaje"
+summary: "Arquitectura referencial de actualización de controladores obsoletos hacia PLC moderno con periferia distribuida, modo mantenimiento y diagnóstico remoto seguro."
+challenge: "Reemplazar un controlador discontinuado sin documentación actualizada en una línea con operación de dos turnos y cero tolerancia a paradas extendidas."
+solution: "Ingeniería inversa de lógica, desarrollo y prueba de lazos offline, tableros pre-cableados y cutover en fin de semana con certificación de red Fluke."
+diagram: "plc"
+isSimulated: true
+stack:
+  - "TIA Portal / Studio 5000"
+  - "PROFINET Ring"
+  - "HMI Diagnóstico"
+  - "Fluke Networks"
+  - "Modo Mantenimiento"
+metrics:
+  - label: "Tiempo de scan PLC"
+    value: "4.2 ms"
+  - label: "Cutover en planta"
+    value: "36 h"
+  - label: "Reducción MTTR estimada"
+    value: "-35%"
+  - label: "Cobertura planos as-built"
+    value: "100%"
+---
+
+### Flujo de Migración Sin Riesgo Operativo
+1. **Auditoría de Campo:** Relevamiento de E/S electromecánicas, válvulas electroneumáticas y secuencias de seguridad.
+2. **Validación Offline:** Simulación completa de estados (Automático, Mantenimiento paso a paso, Diagnóstico Remoto) antes del corte.
+3. **Certificación Física:** Pruebas de enlace Ethernet industrial con **Fluke Networks** y entrega de planos eléctricos actualizados.

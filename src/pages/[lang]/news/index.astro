@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OptimizedPicture from '@/components/ui/OptimizedPicture.astro';
+import Badge from '@/components/ui/Badge.astro';
+import {
+  extractSlug,
+  getLocale,
+  getLocalizedPath,
+  getNewsImageBasePath,
+  useTranslations,
+} from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'pt' } }];
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = useTranslations(lang);
+const canonicalPath = getLocalizedPath(lang, 'news');
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://hds.cx';
+
+const news = (await getCollection('news', (e) => e.data.lang === lang))
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+
+const alternates = [
+  { lang: 'es' as const, href: getLocalizedPath('es', 'news') },
+  { lang: 'en' as const, href: getLocalizedPath('en', 'news') },
+  { lang: 'pt' as const, href: getLocalizedPath('pt', 'news') },
+  { lang: 'x-default' as const, href: getLocalizedPath('es', 'news') },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${siteUrl}${getLocalizedPath(lang, 'home')}` },
+    { '@type': 'ListItem', position: 2, name: t.nav.news, item: `${siteUrl}${canonicalPath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={t.newsPage.seoTitle}
+  description={t.newsPage.seoDescription}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+      <Badge variant="primary" class="mb-5">{t.newsPage.eyebrow}</Badge>
+      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+        {t.newsPage.title}
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569]">
+        {t.newsPage.subtitle}
+      </p>
+    </div>
+  </section>
+
+  <!-- 3-Column Uniform Grid (Zero orphan columns) -->
+  <section class="bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          news.map((post) => {
+            const href = getLocalizedPath(lang, 'news', extractSlug(post.id));
+            const imageBase = getNewsImageBasePath(post.data.translationKey);
+            return (
+              <article
+                data-reveal
+                class="hds-spotlight group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-colors hover:border-[#93C5FD]"
+              >
+                <div>
+                  <div class="overflow-hidden border-b border-[#E2E8F0] bg-[#F1F5F9]">
+                    <OptimizedPicture
+                      basePath={imageBase}
+                      alt={post.data.title}
+                      width={768}
+                      height={432}
+                      imgClass="aspect-video w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div class="p-6 pb-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <Badge variant="primary">{post.data.category}</Badge>
+                      <time datetime={post.data.publishedAt} class="font-mono text-xs text-[#64748B]">
+                        {post.data.displayDate}
+                      </time>
+                    </div>
+                    <h2 class="mt-3 font-display text-xl font-semibold leading-snug text-[#0F172A]">
+                      <a href={href} class="hover:text-[#2563EB]">
+                        {post.data.title}
+                      </a>
+                    </h2>
+                    <p class="mt-3 text-sm leading-relaxed text-[#475569]">{post.data.summary}</p>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex items-center justify-between border-t border-[#E2E8F0] px-6 pb-6 pt-4">
+                  <span class="font-mono text-xs text-[#64748B]">
+                    {post.data.readTimeMinutes} {t.newsPage.readTimeSuffix}
+                  </span>
+                  <a
+                    href={href}
+                    aria-label={`${t.newsPage.readArticle}: ${post.data.title}`}
+                    class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] hover:text-[#0F172A]"
+                  >
+                    <span>{t.newsPage.readArticle}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

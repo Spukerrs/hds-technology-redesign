@@ -1,0 +1,140 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import { getLocalizedPath, useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const copyByLocale: Record<
+  Locale,
+  {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    tools: Array<{ code: string; name: string; color: string }>;
+    categories: Array<{ title: string; count: string }>;
+  }
+> = {
+  es: {
+    eyebrow: 'ECOSISTEMA TECNOLÓGICO',
+    title: 'Integramos plataformas líderes de ingeniería',
+    subtitle:
+      'Operamos con software CAD/CAM, controladores PLC, robótica industrial e instrumentación certificada en planta.',
+    tools: [
+      { code: 'CT', name: 'Catia® 3D', color: 'text-[#2563EB] bg-[#EFF6FF]' },
+      { code: 'RC', name: 'Robcad', color: 'text-[#0284C7] bg-[#F0F9FF]' },
+      { code: 'AC', name: 'AutoCAD®', color: 'text-[#DC2626] bg-[#FEF2F2]' },
+      { code: 'PS', name: 'Process Sim', color: 'text-[#7C3AED] bg-[#F5F3FF]' },
+      { code: 'PL', name: 'PLC / SCADA', color: 'text-[#D97706] bg-[#FFFBEB]' },
+      { code: 'FL', name: 'Fluke Networks', color: 'text-[#EA580C] bg-[#FFF7ED]' },
+      { code: 'RM', name: 'Romer Arm', color: 'text-[#059669] bg-[#ECFDF5]' },
+      { code: 'LT', name: 'Laser Tracker', color: 'text-[#0F172A] bg-[#F1F5F9]' },
+    ],
+    categories: [
+      { title: 'CAD & Simulación', count: 'Catia · AutoCAD · Process Sim' },
+      { title: 'Robótica & Celdas', count: 'Robcad · KUKA · FANUC · Comau' },
+      { title: 'PLC & Redes', count: 'TIA Portal · Studio 5000 · Fluke' },
+      { title: 'Metrología & EHS', count: 'Romer Arm · Tracker · ISO 45001' },
+    ],
+  },
+  en: {
+    eyebrow: 'ENGINEERING TECH STACK',
+    title: 'Connect your entire plant toolchain',
+    subtitle:
+      'We integrate leading CAD/CAM software, PLC platforms, industrial robotics, and certified shop-floor instrumentation.',
+    tools: [
+      { code: 'CT', name: 'Catia® 3D', color: 'text-[#2563EB] bg-[#EFF6FF]' },
+      { code: 'RC', name: 'Robcad', color: 'text-[#0284C7] bg-[#F0F9FF]' },
+      { code: 'AC', name: 'AutoCAD®', color: 'text-[#DC2626] bg-[#FEF2F2]' },
+      { code: 'PS', name: 'Process Sim', color: 'text-[#7C3AED] bg-[#F5F3FF]' },
+      { code: 'PL', name: 'PLC / SCADA', color: 'text-[#D97706] bg-[#FFFBEB]' },
+      { code: 'FL', name: 'Fluke Networks', color: 'text-[#EA580C] bg-[#FFF7ED]' },
+      { code: 'RM', name: 'Romer Arm', color: 'text-[#059669] bg-[#ECFDF5]' },
+      { code: 'LT', name: 'Laser Tracker', color: 'text-[#0F172A] bg-[#F1F5F9]' },
+    ],
+    categories: [
+      { title: 'CAD & Simulation', count: 'Catia · AutoCAD · Process Sim' },
+      { title: 'Robotics & Cells', count: 'Robcad · KUKA · FANUC · Comau' },
+      { title: 'PLC & Networks', count: 'TIA Portal · Studio 5000 · Fluke' },
+      { title: 'Metrology & EHS', count: 'Romer Arm · Tracker · ISO 45001' },
+    ],
+  },
+  pt: {
+    eyebrow: 'ECOSSISTEMA TECNOLÓGICO',
+    title: 'Integramos plataformas líderes de engenharia',
+    subtitle:
+      'Operamos com software CAD/CAM, controladores CLP, robótica industrial e instrumentação certificada em planta.',
+    tools: [
+      { code: 'CT', name: 'Catia® 3D', color: 'text-[#2563EB] bg-[#EFF6FF]' },
+      { code: 'RC', name: 'Robcad', color: 'text-[#0284C7] bg-[#F0F9FF]' },
+      { code: 'AC', name: 'AutoCAD®', color: 'text-[#DC2626] bg-[#FEF2F2]' },
+      { code: 'PS', name: 'Process Sim', color: 'text-[#7C3AED] bg-[#F5F3FF]' },
+      { code: 'PL', name: 'CLP / SCADA', color: 'text-[#D97706] bg-[#FFFBEB]' },
+      { code: 'FL', name: 'Fluke Networks', color: 'text-[#EA580C] bg-[#FFF7ED]' },
+      { code: 'RM', name: 'Romer Arm', color: 'text-[#059669] bg-[#ECFDF5]' },
+      { code: 'LT', name: 'Laser Tracker', color: 'text-[#0F172A] bg-[#F1F5F9]' },
+    ],
+    categories: [
+      { title: 'CAD & Simulação', count: 'Catia · AutoCAD · Process Sim' },
+      { title: 'Robótica & Células', count: 'Robcad · KUKA · FANUC · Comau' },
+      { title: 'CLP & Redes', count: 'TIA Portal · Studio 5000 · Fluke' },
+      { title: 'Metrologia & EHS', count: 'Romer Arm · Tracker · ISO 45001' },
+    ],
+  },
+};
+
+const c = copyByLocale[lang];
+---
+
+<section class="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+  <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+    <div data-reveal>
+      <Badge variant="primary" class="mb-4">{c.eyebrow}</Badge>
+      <h2 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+        {c.title}
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-base text-[#475569]">
+        {c.subtitle}
+      </p>
+    </div>
+
+    <!-- 8 Tool Icon Tiles (mirrors SalesPro app icon row) -->
+    <div data-reveal class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+      {
+        c.tools.map((tool) => (
+          <div class="flex flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white p-3.5 shadow-xs transition-colors hover:border-[#93C5FD]">
+            <span class:list={['flex h-10 w-10 items-center justify-center rounded-lg font-mono text-xs font-bold', tool.color]}>
+              {tool.code}
+            </span>
+            <span class="mt-2 text-xs font-medium text-[#334155]">{tool.name}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- 4 Category Summary Cards (mirrors CRM & Sales / Marketing / etc.) -->
+    <div data-reveal class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        c.categories.map((cat) => (
+          <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3.5 text-center">
+            <div class="font-display text-sm font-semibold text-[#0F172A]">{cat.title}</div>
+            <div class="mt-1 font-mono text-[11px] text-[#64748B]">{cat.count}</div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-8">
+      <Button href={getLocalizedPath(lang, 'services')} variant="secondary">
+        <span>{t.home.viewAllServices}</span>
+        <span aria-hidden="true">→</span>
+      </Button>
+    </div>
+  </div>
+</section>

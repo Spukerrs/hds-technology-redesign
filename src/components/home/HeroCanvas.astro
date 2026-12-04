@@ -1,0 +1,212 @@
+---
+import Button from '@/components/ui/Button.astro';
+import { getLocalizedPath, useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const heroSplitCopy: Record<Locale, { pill1: string; pill2: string; pill3: string; titleLead: string; titleAccent: string; micro: string }> = {
+  es: {
+    pill1: 'Desde el año 2000',
+    pill2: '25+ años en Córdoba & LATAM',
+    pill3: '10 áreas de ingeniería',
+    titleLead: 'Impulsamos la Industria 5.0',
+    titleAccent: 'integrando IA y talento humano',
+    micro: 'Córdoba, Argentina · Expansión Paraguay, China e India · 40+ Aliados estratégicos',
+  },
+  en: {
+    pill1: 'Founded in 2000',
+    pill2: '25+ years across LATAM',
+    pill3: '10 engineering divisions',
+    titleLead: 'Driving Industry 5.0',
+    titleAccent: 'with AI and human engineering',
+    micro: 'Córdoba, Argentina · Operations in Paraguay, China & India · 40+ Strategic allies',
+  },
+  pt: {
+    pill1: 'Desde o ano 2000',
+    pill2: '25+ anos na América Latina',
+    pill3: '10 áreas de engenharia',
+    titleLead: 'Impulsionamos a Indústria 5.0',
+    titleAccent: 'unindo IA e talento humano',
+    micro: 'Córdoba, Argentina · Expansão Paraguai, China e Índia · 40+ Aliados estratégicos',
+  },
+};
+
+const h = heroSplitCopy[lang];
+---
+
+<section class="relative overflow-hidden border-b border-[#E2E8F0] bg-gradient-to-b from-[#F8FAFC] via-white to-white">
+  <div class="pointer-events-none absolute inset-0 bg-industrial-grid opacity-70" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8">
+    <!-- Centered Editorial Hero (SalesPro reference structure) -->
+    <div class="mx-auto max-w-4xl text-center">
+      <div class="mb-7 flex flex-wrap items-center justify-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#334155] shadow-xs">
+          <span class="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+          {h.pill1}
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#334155] shadow-xs">
+          <span class="h-2 w-2 rounded-full bg-[#2563EB]" aria-hidden="true"></span>
+          {h.pill2}
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#334155] shadow-xs">
+          <span class="h-2 w-2 rounded-full bg-[#0EA5E9]" aria-hidden="true"></span>
+          {h.pill3}
+        </span>
+      </div>
+
+      <h1 class="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#0F172A] sm:text-5xl lg:text-6xl">
+        <span class="block">{h.titleLead}</span>
+        <span class="block text-[#2563EB]">{h.titleAccent}</span>
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
+        {t.home.heroSubtitle}
+      </p>
+
+      <div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <Button href={getLocalizedPath(lang, 'services')} variant="primary" size="lg">
+          <span>{t.home.ctaPrimary}</span>
+          <span aria-hidden="true">→</span>
+        </Button>
+        <Button href={getLocalizedPath(lang, 'contact')} variant="secondary" size="lg">
+          <span aria-hidden="true" class="text-[#2563EB]">▶</span>
+          <span>{t.home.ctaSecondary}</span>
+        </Button>
+      </div>
+
+      <p class="mt-4 font-mono text-xs text-[#64748B]">{h.micro}</p>
+    </div>
+
+    <!-- Centered Showcase Window Frame (High-priority AVIF poster for ~1s LCP + lazy video on idle) -->
+    <div class="mx-auto mt-12 max-w-5xl">
+      <div class="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-2.5 shadow-2xl">
+        <div class="overflow-hidden rounded-xl border border-[#1E293B] bg-[#0F172A]">
+          <!-- Top telemetry window bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] bg-[#0F172A] px-4 py-2.5 font-mono text-xs text-[#94A3B8]">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex gap-1.5" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#334155]"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#334155]"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-[#334155]"></span>
+              </span>
+              <span class="ml-2 text-white">HDS_PLANT_OPS // CELL-ROBCAD-09</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="hidden sm:inline text-[#CBD5E1]">Catia · PLC · Romer · Fluke</span>
+              <span class="inline-flex items-center gap-1.5 text-[#34D399]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+                ONLINE · 60Hz
+              </span>
+            </div>
+          </div>
+
+          <!-- Video / Poster viewport -->
+          <div id="hds-hero-media" class="relative aspect-video w-full overflow-hidden bg-[#0F172A]">
+            <picture class="block h-full w-full">
+              <source media="(max-width: 767px)" srcset="/images/hero/hero-poster-sm.avif" type="image/avif" />
+              <source media="(max-width: 767px)" srcset="/images/hero/hero-poster-sm.webp" type="image/webp" />
+              <source srcset="/images/hero/hero-poster.avif" type="image/avif" />
+              <source srcset="/images/hero/hero-poster.webp" type="image/webp" />
+              <img
+                src="/images/hero/hero-poster.webp"
+                alt="Montaje e integración de línea automatizada automotriz por HDS Technology"
+                width="1280"
+                height="720"
+                loading="eager"
+                decoding="sync"
+                fetchpriority="high"
+                class="h-full w-full object-cover"
+              />
+            </picture>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F172A]/85 to-transparent"></div>
+            <div class="pointer-events-none absolute inset-x-4 bottom-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-white/90">
+              <span class="rounded bg-[#0F172A]/80 px-2.5 py-1 backdrop-blur-xs">
+                Córdoba, Argentina · Turnkey Automation
+              </span>
+              <span class="rounded bg-[#2563EB]/90 px-2.5 py-1 text-white">
+                Industry 5.0 · Llave en mano
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const hydrateHeroVideo = () => {
+      const container = document.getElementById('hds-hero-media');
+      if (!container) return;
+      const conn = navigator.connection;
+      if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) {
+        return;
+      }
+
+      const video = document.createElement('video');
+      video.muted = true;
+      video.autoplay = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('aria-hidden', 'true');
+      video.className = 'absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700';
+
+      const srcWebm = document.createElement('source');
+      srcWebm.src = '/video/hds-hero.webm';
+      srcWebm.type = 'video/webm';
+
+      const srcMp4 = document.createElement('source');
+      srcMp4.src = '/video/hds-hero.mp4';
+      srcMp4.type = 'video/mp4';
+
+      video.appendChild(srcWebm);
+      video.appendChild(srcMp4);
+
+      const picture = container.querySelector('picture');
+      if (picture && picture.parentNode) {
+        picture.parentNode.insertBefore(video, picture.nextSibling);
+      } else {
+        container.prepend(video);
+      }
+
+      video.addEventListener(
+        'canplay',
+        () => {
+          video.classList.remove('opacity-0');
+          video.classList.add('opacity-100');
+          video.play().catch(() => {});
+        },
+        { once: true }
+      );
+      video.load();
+    };
+
+    const scheduleIdleVideo = () => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(hydrateHeroVideo, { timeout: 1800 });
+      } else {
+        window.setTimeout(hydrateHeroVideo, 800);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleIdleVideo();
+    } else {
+      window.addEventListener('load', scheduleIdleVideo, { once: true });
+    }
+  })();
+</script>

@@ -1,0 +1,33 @@
+---
+translationKey: "cs-02-plc-migration"
+lang: "pt"
+order: 2
+code: "ARC-02"
+title: "Migração de CLP Legado para Arquitetura Redundante com Modo Remoto"
+sector: "Autopeças e Linhas de Montagem"
+summary: "Arquitetura referencial de atualização de controladores obsoletos para CLP moderno com periferia distribuída, modo manutenção e diagnóstico remoto."
+challenge: "Substituir um controlador descontinuado sem documentação atualizada em linha de dois turnos com alta criticidade operacional."
+solution: "Engenharia reversa de lógica, testes offline de malhas, painéis pré-cabeados e cutover em parada de fim de semana com certificação Fluke."
+diagram: "plc"
+isSimulated: true
+stack:
+  - "TIA Portal / Studio 5000"
+  - "Anel PROFINET"
+  - "IHM Diagnóstica"
+  - "Fluke Networks"
+  - "Modo Remoto"
+metrics:
+  - label: "Tempo de scan CLP"
+    value: "4.2 ms"
+  - label: "Janela de cutover"
+    value: "36 h"
+  - label: "Redução projetada MTTR"
+    value: "-35%"
+  - label: "Diagramas as-built"
+    value: "100%"
+---
+
+### Fluxo de Migração Controlada
+1. **Auditoria de Campo:** Levantamento completo de E/S eletromecânicas, blocos pneumáticos e intertravamentos.
+2. **Validação Offline:** Simulação dos modos Automático, Manutenção passo a passo e Remoto antes da parada.
+3. **Certificação Física:** Ensaios de enlace com **Fluke Networks** e entrega integral de diagramas as-built.

@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CaseStudyCard from '@/components/portfolio/CaseStudyCard.astro';
+import Badge from '@/components/ui/Badge.astro';
+import { extractSlug, getLocale, getLocalizedPath, useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'pt' } }];
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = useTranslations(lang);
+const canonicalPath = getLocalizedPath(lang, 'portfolio');
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://hds.cx';
+
+const caseStudies = (await getCollection('case-studies', (e) => e.data.lang === lang))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const alternates = [
+  { lang: 'es' as const, href: getLocalizedPath('es', 'portfolio') },
+  { lang: 'en' as const, href: getLocalizedPath('en', 'portfolio') },
+  { lang: 'pt' as const, href: getLocalizedPath('pt', 'portfolio') },
+  { lang: 'x-default' as const, href: getLocalizedPath('es', 'portfolio') },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${siteUrl}${getLocalizedPath(lang, 'home')}` },
+    { '@type': 'ListItem', position: 2, name: t.nav.portfolio, item: `${siteUrl}${canonicalPath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={t.portfolioPage.seoTitle}
+  description={t.portfolioPage.seoDescription}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] bg-industrial-grid py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+      <Badge variant="primary" class="mb-5">{t.portfolioPage.eyebrow}</Badge>
+      <h1 class="font-display text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
+        {t.portfolioPage.title}
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#475569]">
+        {t.portfolioPage.subtitle}
+      </p>
+
+      <aside class="mx-auto mt-8 max-w-3xl rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4 text-left text-sm text-[#1E3A8A] sm:p-5">
+        {t.portfolioPage.disclaimer}
+      </aside>
+    </div>
+  </section>
+
+  <!-- Balanced 2-column grid (4 case studies = 2 x 2) -->
+  <section class="bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {
+          caseStudies.map((cs) => (
+            <CaseStudyCard
+              code={cs.data.code}
+              title={cs.data.title}
+              sector={cs.data.sector}
+              summary={cs.data.summary}
+              diagram={cs.data.diagram}
+              simulatedBadge={t.portfolioPage.simulatedBadge}
+              metrics={cs.data.metrics}
+              stack={cs.data.stack}
+              href={getLocalizedPath(lang, 'portfolio', extractSlug(cs.id))}
+              ctaLabel={t.home.exploreService}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

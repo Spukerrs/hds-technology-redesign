@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <rect width="640" height="360" fill="#111116"/>
+  <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360" stroke="#27272A" stroke-width="0.75"/>
+  <rect x="24" y="24" width="592" height="312" stroke="#3F3F46"/>
+  <text x="42" y="50" fill="#60A5FA" font-family="monospace" font-size="11">AUTOMATION // ASSEMBLY LINE CONTROL &amp; REMOTE MODE</text>
+  <!-- Stages -->
+  <rect x="64" y="116" width="112" height="84" fill="#16161D" stroke="#FAFAFA" stroke-width="1.5"/>
+  <text x="82" y="152" fill="#FAFAFA" font-family="monospace" font-size="11">STN 10</text>
+  <text x="82" y="172" fill="#10B981" font-family="monospace" font-size="10">AUTO RUN</text>
+  <path d="M176 158H216" stroke="#3B82F6" stroke-width="2.5"/>
+  <rect x="216" y="116" width="112" height="84" fill="#16161D" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="234" y="152" fill="#FAFAFA" font-family="monospace" font-size="11">STN 20</text>
+  <text x="234" y="172" fill="#60A5FA" font-family="monospace" font-size="10">MAINT MODE</text>
+  <path d="M328 158H368" stroke="#3B82F6" stroke-width="2.5"/>
+  <rect x="368" y="116" width="112" height="84" fill="#16161D" stroke="#FAFAFA" stroke-width="1.5"/>
+  <text x="386" y="152" fill="#FAFAFA" font-family="monospace" font-size="11">STN 30</text>
+  <text x="386" y="172" fill="#10B981" font-family="monospace" font-size="10">REMOTE VPN</text>
+  <circle cx="536" cy="158" r="28" fill="#09090B" stroke="#10B981" stroke-width="2"/>
+  <text x="518" y="162" fill="#10B981" font-family="monospace" font-size="10">OK</text>
+  <rect x="64" y="244" width="512" height="58" fill="#09090B" stroke="#27272A"/>
+  <text x="82" y="278" fill="#A1A1AA" font-family="monospace" font-size="11">INTERLOCKED SAFETY · CYCLE TELEMETRY · REMOTE DIAGNOSTIC ACCESS</text>
+</svg>

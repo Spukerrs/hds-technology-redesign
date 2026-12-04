@@ -1,0 +1,33 @@
+---
+translationKey: "cs-03-agv-intralogistics"
+lang: "pt"
+order: 3
+code: "ARC-03"
+title: "Abastecimento Autônomo AGV/AMR e Armazém Inteligente WMS/WES"
+sector: "Intralogística Industrial"
+summary: "Arquitetura referencial integrando gestão dinâmica WMS/WES, frota de robôs móveis AMR e pontos de transferência na borda de linha."
+challenge: "Reduzir tráfego de empilhadeiras em corredores produtivos e garantir entrega just-in-sequence no takt time da montagem."
+solution: "Modelagem de fluxos no Process Simulator, estações automáticas de recarga e interoperabilidade direta WES ↔ CLP de linha."
+diagram: "intralogistics"
+isSimulated: true
+stack:
+  - "WMS / WES"
+  - "Frota AGV / AMR"
+  - "Process Simulator"
+  - "IoT Industrial"
+  - "Interface CLP"
+metrics:
+  - label: "Sincronismo com takt"
+    value: "99.4%"
+  - label: "Tráfego manual em corredor"
+    value: "-70%"
+  - label: "Rastreabilidade de lotes"
+    value: "100%"
+  - label: "Estações de carga"
+    value: "4 auto"
+---
+
+### Ecossistema Intralogístico Conectado
+1. **Modelagem de Fluxos:** Validação de filas, pontos de transferência e cadência no **Process Simulator**.
+2. **Orquestração WMS/WES:** Disparo automático de missões conforme consumo real reportado pelo CLP da estação.
+3. **Segurança em Corredores:** Rotas auditadas conforme normas de Segurança e Higiene Industrial.

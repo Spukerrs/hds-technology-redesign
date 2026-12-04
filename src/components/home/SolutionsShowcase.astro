@@ -1,0 +1,118 @@
+---
+import OptimizedPicture from '@/components/ui/OptimizedPicture.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import { getLocalizedPath, useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const checksByLocale: Record<Locale, string[]> = {
+  es: [
+    'Simulación cinemática previa en Catia®, Process Simulator y Robcad',
+    'Tableros y migración de PLC con modos de operación remoto y mantenimiento',
+    'Metrología dimensional certificada con Romer Arm y Laser Tracker',
+    'Cobertura integral llave en mano en Argentina, Paraguay, China e India',
+  ],
+  en: [
+    'Pre-build kinematic simulation in Catia®, Process Simulator & Robcad',
+    'Control panels & PLC migrations with remote and maintenance modes',
+    'Certified 3D shop-floor metrology with Romer Arm & Laser Tracker',
+    'Turnkey engineering delivery across Argentina, Paraguay, China & India',
+  ],
+  pt: [
+    'Simulação cinemática prévia em Catia®, Process Simulator e Robcad',
+    'Painéis e migração de CLP com operação remota e modo manutenção',
+    'Metrologia dimensional certificada com Romer Arm e Laser Tracker',
+    'Entrega turnkey integral na Argentina, Paraguai, China e Índia',
+  ],
+};
+
+const checks = checksByLocale[lang];
+---
+
+<section class="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Large Rounded Split Card (mirrors "Let AI Handle the Busywork" in reference) -->
+    <div
+      data-reveal
+      class="hds-spotlight rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-10 lg:p-12"
+    >
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <Badge variant="success" class="mb-4">{t.home.solutionsEyebrow}</Badge>
+          <h2 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+            {t.home.solutionsTitle}
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[#475569]">
+            {t.home.solutionsSubtitle}
+          </p>
+
+          <ul class="mt-6 space-y-3">
+            {
+              checks.map((item) => (
+                <li class="flex items-start gap-3 text-sm text-[#334155]">
+                  <span
+                    aria-hidden="true"
+                    class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ECFDF5] text-xs font-bold text-[#059669]"
+                  >
+                    ✓
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button href={getLocalizedPath(lang, 'company')} variant="primary">
+              <span>{t.nav.company}</span>
+              <span aria-hidden="true">→</span>
+            </Button>
+            <Button href={getLocalizedPath(lang, 'portfolio')} variant="secondary">
+              {t.home.viewAllCases}
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+            <div class="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
+              <OptimizedPicture
+                basePath="/images/home/enfoque-integral"
+                alt="Ingenieros de HDS Technology en celda robotizada industrial Comau"
+                width={768}
+                height={432}
+                imgClass="aspect-video w-full h-auto object-cover"
+              />
+            </div>
+
+            <!-- Overlapping / soluciones / 3D badge card -->
+            <div class="mt-3 flex items-center gap-4 rounded-lg border border-[#E2E8F0] bg-white p-3 shadow-xs">
+              <div class="h-16 w-20 shrink-0 overflow-hidden rounded-md border border-[#E2E8F0]">
+                <OptimizedPicture
+                  basePath="/images/home/soluciones-3d"
+                  alt="Render 3D soluciones tecnológicas HDS"
+                  width={640}
+                  height={480}
+                  imgClass="h-full w-full object-cover"
+                />
+              </div>
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                  {t.home.solutionsBadge}
+                </p>
+                <p class="mt-1 text-sm font-medium text-[#0F172A]">{t.home.pillarsTitle}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,272 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroCanvas from '@/components/home/HeroCanvas.astro';
+import MetricsStrip from '@/components/home/MetricsStrip.astro';
+import EngineeringPipeline from '@/components/home/EngineeringPipeline.astro';
+import ValuePillars from '@/components/home/ValuePillars.astro';
+import SolutionsShowcase from '@/components/home/SolutionsShowcase.astro';
+import DiagonalTickers from '@/components/home/DiagonalTickers.astro';
+import TechEcosystem from '@/components/home/TechEcosystem.astro';
+import ClientsMarquee from '@/components/home/ClientsMarquee.astro';
+import ServiceCard from '@/components/services/ServiceCard.astro';
+import CaseStudyCard from '@/components/portfolio/CaseStudyCard.astro';
+import OptimizedPicture from '@/components/ui/OptimizedPicture.astro';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+import {
+  extractSlug,
+  getLocale,
+  getLocalizedPath,
+  getNewsImageBasePath,
+  useTranslations,
+} from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }, { params: { lang: 'pt' } }];
+}
+
+const lang: Locale = getLocale(Astro.params.lang);
+const t = useTranslations(lang);
+
+const services = (await getCollection('services', (e) => e.data.lang === lang))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const featuredServices = services.slice(0, 6);
+
+const caseStudies = (await getCollection('case-studies', (e) => e.data.lang === lang))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+
+const news = (await getCollection('news', (e) => e.data.lang === lang))
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt))
+  .slice(0, 3);
+
+const canonicalPath = getLocalizedPath(lang, 'home');
+const alternates = [
+  { lang: 'es' as const, href: getLocalizedPath('es', 'home') },
+  { lang: 'en' as const, href: getLocalizedPath('en', 'home') },
+  { lang: 'pt' as const, href: getLocalizedPath('pt', 'home') },
+  { lang: 'x-default' as const, href: getLocalizedPath('es', 'home') },
+];
+
+const ctaGuarantees: Record<Locale, [string, string, string]> = {
+  es: ['Respuesta en 24h hábiles', 'Ingeniería llave en mano', 'Cobertura Argentina y LATAM'],
+  en: ['24h engineering response', 'Turnkey plant delivery', 'Argentina & LATAM coverage'],
+  pt: ['Resposta em 24h úteis', 'Engenharia turnkey', 'Cobertura Argentina e LATAM'],
+};
+---
+
+<BaseLayout
+  title={t.home.seoTitle}
+  description={t.home.seoDescription}
+  lang={lang}
+  canonicalPath={canonicalPath}
+  alternates={alternates}
+>
+  <!-- 1. Centered Editorial Hero + Showcase Window (LCP poster + lazy video) -->
+  <HeroCanvas lang={lang} />
+
+  <!-- 2. Centered KPI Strip (SEO-safe SSR values + easeOutExpo animation) -->
+  <MetricsStrip lang={lang} />
+
+  <!-- 3. Visual Pipeline Board + 3 Value Pillars (mirrors Kanban + 3 cards) -->
+  <EngineeringPipeline lang={lang} />
+  <ValuePillars lang={lang} />
+
+  <!-- 4. Centered 3x2 Capabilities Matrix (mirrors "Everything You Need" 6-card grid) -->
+  <section class="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal class="mx-auto max-w-2xl text-center">
+        <Badge variant="primary" class="mb-4">{t.home.servicesEyebrow}</Badge>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+          {t.home.servicesTitle}
+        </h2>
+        <p class="mt-3 text-base text-[#475569]">{t.home.servicesSubtitle}</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          featuredServices.map((srv) => (
+            <ServiceCard
+              code={srv.data.code}
+              title={srv.data.title}
+              summary={srv.data.summary}
+              category={srv.data.category}
+              diagram={srv.data.diagram}
+              tools={srv.data.tools}
+              href={getLocalizedPath(lang, 'services', extractSlug(srv.id))}
+              ctaLabel={t.home.exploreService}
+            />
+          ))
+        }
+      </div>
+
+      <div class="mt-10 text-center">
+        <Button href={getLocalizedPath(lang, 'services')} variant="secondary" size="lg">
+          <span>{t.home.viewAllServices}</span>
+          <span aria-hidden="true">→</span>
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Large Split Feature Card (/ Soluciones /) + Overlapping Diagonal Tickers -->
+  <SolutionsShowcase lang={lang} />
+  <DiagonalTickers lang={lang} />
+
+  <!-- 6. Industrial Tech Stack & Platforms Showcase -->
+  <TechEcosystem lang={lang} />
+
+  <!-- 7. Real 28-Logo Clients Marquee + Case Studies + News -->
+  <ClientsMarquee lang={lang} />
+
+  <section class="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal class="mx-auto max-w-2xl text-center">
+        <Badge variant="primary" class="mb-4">{t.home.portfolioEyebrow}</Badge>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+          {t.home.portfolioTitle}
+        </h2>
+        <p class="mt-3 text-base text-[#475569]">{t.home.portfolioSubtitle}</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {
+          caseStudies.map((cs) => (
+            <CaseStudyCard
+              code={cs.data.code}
+              title={cs.data.title}
+              sector={cs.data.sector}
+              summary={cs.data.summary}
+              diagram={cs.data.diagram}
+              simulatedBadge={t.portfolioPage.simulatedBadge}
+              metrics={cs.data.metrics}
+              stack={cs.data.stack}
+              href={getLocalizedPath(lang, 'portfolio', extractSlug(cs.id))}
+              ctaLabel={t.home.exploreService}
+            />
+          ))
+        }
+      </div>
+
+      <div class="mt-10 text-center">
+        <Button href={getLocalizedPath(lang, 'portfolio')} variant="secondary">
+          <span>{t.home.viewAllCases}</span>
+          <span aria-hidden="true">→</span>
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- News 3-Column Uniform Grid (Unique photos, never duplicated with /company/) -->
+  <section class="border-b border-[#E2E8F0] bg-[#F8FAFC] py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal class="mx-auto max-w-2xl text-center">
+        <Badge variant="primary" class="mb-4">{t.home.newsEyebrow}</Badge>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+          {t.home.newsTitle}
+        </h2>
+        <p class="mt-3 text-base text-[#475569]">{t.home.newsSubtitle}</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          news.map((post) => {
+            const href = getLocalizedPath(lang, 'news', extractSlug(post.id));
+            const imageBase = getNewsImageBasePath(post.data.translationKey);
+            return (
+              <article
+                data-reveal
+                class="hds-spotlight group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-xs transition-colors duration-200 hover:border-[#93C5FD]"
+              >
+                <div>
+                  <div class="overflow-hidden border-b border-[#E2E8F0] bg-[#F1F5F9]">
+                    <OptimizedPicture
+                      basePath={imageBase}
+                      alt={post.data.title}
+                      width={768}
+                      height={432}
+                      imgClass="aspect-video w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div class="p-6 pb-0">
+                    <div class="flex items-center justify-between gap-2">
+                      <Badge variant="primary">{post.data.category}</Badge>
+                      <time datetime={post.data.publishedAt} class="font-mono text-xs text-[#64748B]">
+                        {post.data.displayDate}
+                      </time>
+                    </div>
+                    <h3 class="mt-3 font-display text-lg font-semibold leading-snug text-[#0F172A]">
+                      <a href={href} class="transition-colors hover:text-[#2563EB]">
+                        {post.data.title}
+                      </a>
+                    </h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-[#475569]">{post.data.summary}</p>
+                  </div>
+                </div>
+
+                <div class="mt-6 border-t border-[#E2E8F0] px-6 pb-6 pt-4">
+                  <a
+                    href={href}
+                    aria-label={`${t.newsPage.readArticle}: ${post.data.title}`}
+                    class="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#1D4ED8] transition-colors hover:text-[#0F172A]"
+                  >
+                    <span>{t.newsPage.readArticle}</span>
+                    <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div class="mt-10 text-center">
+        <Button href={getLocalizedPath(lang, 'news')} variant="secondary">
+          <span>{t.home.viewAllNews}</span>
+          <span aria-hidden="true">→</span>
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Full-Bleed Electric Blue CTA Section (mirrors "Ready to Close More Deals?" in reference) -->
+  <section class="bg-[#2563EB] py-16 text-white sm:py-20">
+    <div data-reveal class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        {t.home.ctaBannerTitle}
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-white/90 sm:text-lg">
+        {t.home.ctaBannerSubtitle}
+      </p>
+
+      <div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <Button href={getLocalizedPath(lang, 'contact')} variant="inverted" size="lg">
+          <span>{t.home.ctaBannerButton}</span>
+          <span aria-hidden="true">→</span>
+        </Button>
+        <Button
+          href={getLocalizedPath(lang, 'services')}
+          variant="ghost"
+          size="lg"
+          class="border border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+        >
+          {t.home.ctaPrimary}
+        </Button>
+      </div>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-white/90">
+        {
+          ctaGuarantees[lang].map((g) => (
+            <span class="inline-flex items-center gap-1.5">
+              <span aria-hidden="true">✓</span>
+              <span>{g}</span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

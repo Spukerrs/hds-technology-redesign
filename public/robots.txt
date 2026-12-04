@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hds.cx/sitemap-index.xml

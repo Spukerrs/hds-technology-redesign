@@ -1,0 +1,121 @@
+---
+import { localeLabels, type Locale } from '@/i18n/ui';
+
+export interface AlternateLink {
+  lang: Locale | 'x-default';
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+  canonicalPath: string;
+  alternates: AlternateLink[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  extraSchemas?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  lang,
+  canonicalPath,
+  alternates,
+  noindex = false,
+  ogType = 'website',
+  extraSchemas = [],
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://hds.cx';
+const canonicalUrl = `${siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'HDS Technology S.R.L.',
+  url: siteUrl,
+  logo: `${siteUrl}/images/brand/logo-hds-iso.webp`,
+  foundingDate: '2000',
+  email: 'info@hds.cx',
+  telephone: '+54 351 540 7482',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Colonia Impira y Pasaje A. Los Pinos',
+    addressLocality: 'Córdoba',
+    addressRegion: 'Córdoba',
+    addressCountry: 'AR',
+  },
+  areaServed: ['AR', 'PY', 'LATAM'],
+  sameAs: [
+    'https://www.linkedin.com',
+    'https://www.instagram.com',
+    'https://www.facebook.com',
+  ],
+};
+
+const schemas = [organizationSchema, ...extraSchemas];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta
+  name="robots"
+  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+/>
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="canonical" href={canonicalUrl} />
+
+{
+  alternates.map((alt) => (
+    <link
+      rel="alternate"
+      hreflang={alt.lang}
+      href={`${siteUrl}${alt.href.startsWith('/') ? alt.href : `/${alt.href}`}`}
+    />
+  ))
+}
+
+<!-- Local font preload to eliminate external blocking CSS requests -->
+<link
+  rel="preload"
+  href="/fonts/space-grotesk-latin-wght-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/inter-latin-wght-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/jetbrains-mono-latin-wght-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content="HDS Technology S.R.L." />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:locale" content={localeLabels[lang].ogLocale} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+{
+  schemas.map((schema) => (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

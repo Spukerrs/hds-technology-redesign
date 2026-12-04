@@ -1,0 +1,89 @@
+---
+import { useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section aria-label={t.home.metricsHeading} class="border-b border-[#E2E8F0] bg-white">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
+      {
+        t.home.metrics.map((metric) => {
+          const finalDisplay = `${metric.target}${metric.suffix}`;
+          return (
+            <div data-reveal class="text-center">
+              <div
+                data-counter
+                data-target={metric.target}
+                data-suffix={metric.suffix}
+                class="font-display text-3xl font-bold tracking-tight text-[#2563EB] tabular-nums sm:text-4xl"
+              >
+                {finalDisplay}
+              </div>
+              <div class="mt-2 text-sm font-semibold text-[#0F172A]">{metric.label}</div>
+              <p class="mt-1 text-xs leading-relaxed text-[#64748B]">{metric.detail}</p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const counters = Array.from(document.querySelectorAll('[data-counter]'));
+    if (!counters.length || !('IntersectionObserver' in window)) return;
+
+    const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+
+    const animateCounter = (el) => {
+      if (el.dataset.counted === '1') return;
+      el.dataset.counted = '1';
+
+      const target = Number(el.dataset.target || '0');
+      const suffix = el.dataset.suffix || '';
+      const duration = 1400;
+      const start = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const current = Math.round(target * easeOutExpo(progress));
+        el.textContent = `${current}${suffix}`;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = `${target}${suffix}`;
+        }
+      };
+
+      el.textContent = `0${suffix}`;
+      window.requestAnimationFrame(step);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    for (const counter of counters) {
+      io.observe(counter);
+    }
+  })();
+</script>

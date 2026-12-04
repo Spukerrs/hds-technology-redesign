@@ -1,0 +1,33 @@
+---
+translationKey: "cs-02-plc-migration"
+lang: "en"
+order: 2
+code: "ARC-02"
+title: "Legacy PLC Migration to Redundant Fieldbus & Remote Mode"
+sector: "Automotive Suppliers & Assembly Lines"
+summary: "Reference upgrade architecture replacing obsolete controllers with modern PLC platforms, distributed I/O, maintenance stepping, and secure remote diagnostics."
+challenge: "Modernize an end-of-life controller lacking updated schematics on a two-shift assembly line with strict uptime SLAs."
+solution: "Control logic reverse-engineering, offline loop validation, pre-wired subpanels, and weekend cutover paired with Fluke network certification."
+diagram: "plc"
+isSimulated: true
+stack:
+  - "TIA Portal / Studio 5000"
+  - "PROFINET Ring"
+  - "Diagnostic HMI"
+  - "Fluke Networks"
+  - "Remote Mode"
+metrics:
+  - label: "PLC scan cycle"
+    value: "4.2 ms"
+  - label: "Plant cutover window"
+    value: "36 h"
+  - label: "Projected MTTR drop"
+    value: "-35%"
+  - label: "As-built schematic coverage"
+    value: "100%"
+---
+
+### Controlled-Risk Migration Workflow
+1. **Field Discovery:** Complete mapping of electromechanical I/O, pneumatic manifolds, and safety interlocks.
+2. **Offline Bench Validation:** Full testing of Auto, step-by-step Maintenance, and Remote Diagnostic modes prior to shutdown.
+3. **Physical Sign-Off:** Industrial link certification using **Fluke Networks** and full as-built electrical schematic delivery.

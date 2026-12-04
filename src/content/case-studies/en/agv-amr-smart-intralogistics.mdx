@@ -1,0 +1,33 @@
+---
+translationKey: "cs-03-agv-intralogistics"
+lang: "en"
+order: 3
+code: "ARC-03"
+title: "Autonomous AGV/AMR Line Feeding & WMS/WES Smart Warehouse"
+sector: "Industrial Intralogistics"
+summary: "Reference synchronization architecture linking dynamic WMS/WES inventory management, AMR mobile fleets, and automated line-side transfer docks."
+challenge: "Eliminate manual forklift congestion in active assembly aisles while guaranteeing just-in-sequence part delivery locked to line takt time."
+solution: "Discrete-event flow modeling in Process Simulator, automated opportunity-charging docks, and direct WES-to-line-PLC mission handshakes."
+diagram: "intralogistics"
+isSimulated: true
+stack:
+  - "WMS / WES"
+  - "AGV / AMR Fleet"
+  - "Process Simulator"
+  - "Industrial IoT"
+  - "PLC Handshake"
+metrics:
+  - label: "Takt-time synchronization"
+    value: "99.4%"
+  - label: "Aisle forklift traffic"
+    value: "-70%"
+  - label: "Inventory traceability"
+    value: "100%"
+  - label: "Auto-charge stations"
+    value: "4 docks"
+---
+
+### Connected Intralogistics Architecture
+1. **Flow Simulation:** Bottleneck, queue, and mission-frequency validation inside **Process Simulator**.
+2. **WMS/WES Orchestration:** Automated replenishment missions triggered directly by consumption signals from assembly-station PLCs.
+3. **Aisle Safety:** Shared pedestrian/AMR corridors engineered to industrial EHS standards.

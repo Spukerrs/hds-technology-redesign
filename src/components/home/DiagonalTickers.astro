@@ -1,0 +1,48 @@
+---
+import { useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const repeats = [0, 1, 2, 3, 4, 5];
+---
+
+<section
+  aria-label="HDS Technology Industry 5.0 Highlights"
+  class="relative overflow-hidden border-b border-[#E2E8F0] bg-white py-10 sm:py-12"
+>
+  <div class="-mx-6 space-y-3">
+    <!-- Electric blue diagonal ticker -->
+    <div class="-rotate-[1.4deg] bg-[#2563EB] py-3 text-white shadow-md">
+      <div class="animate-ticker gap-10 whitespace-nowrap font-display text-sm font-semibold tracking-wide sm:text-base">
+        {
+          repeats.map((i) => (
+            <span aria-hidden={i > 0 ? 'true' : undefined} class="inline-flex items-center gap-6 px-3">
+              <span>{t.home.tickerPrimary}</span>
+              <span class="h-1.5 w-1.5 rounded-full bg-white/80" aria-hidden="true"></span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Carbon slate overlapping diagonal ticker -->
+    <div class="rotate-[1.2deg] bg-[#0F172A] py-3 text-white shadow-md">
+      <div class="animate-ticker-reverse gap-10 whitespace-nowrap font-mono text-xs font-medium uppercase tracking-wider sm:text-sm">
+        {
+          repeats.map((i) => (
+            <span aria-hidden={i > 0 ? 'true' : undefined} class="inline-flex items-center gap-6 px-3">
+              <span class="text-[#93C5FD]">HDS 5.0</span>
+              <span>{t.home.tickerSecondary}</span>
+              <span class="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" aria-hidden="true"></span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <rect width="640" height="360" fill="#111116"/>
+  <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360" stroke="#27272A" stroke-width="0.75"/>
+  <rect x="24" y="24" width="592" height="312" stroke="#3F3F46" stroke-width="1"/>
+  <text x="42" y="50" fill="#60A5FA" font-family="monospace" font-size="11">ARCH // PLC MIGRATION &amp; REDUNDANT FIELDBUS</text>
+  <!-- Top SCADA / Engineering -->
+  <rect x="220" y="72" width="200" height="48" fill="#09090B" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="244" y="100" fill="#FAFAFA" font-family="monospace" font-size="12">SCADA / REMOTE DIAG</text>
+  <!-- Bus line -->
+  <line x1="320" y1="120" x2="320" y2="150" stroke="#3B82F6" stroke-width="2"/>
+  <line x1="140" y1="150" x2="500" y2="150" stroke="#3B82F6" stroke-width="2"/>
+  <line x1="140" y1="150" x2="140" y2="176" stroke="#3B82F6" stroke-width="2"/>
+  <line x1="500" y1="150" x2="500" y2="176" stroke="#3B82F6" stroke-width="2"/>
+  <!-- Primary PLC -->
+  <rect x="64" y="176" width="152" height="64" fill="#16161D" stroke="#FAFAFA" stroke-width="1.5"/>
+  <circle cx="82" cy="196" r="4" fill="#10B981"/>
+  <text x="94" y="200" fill="#FAFAFA" font-family="monospace" font-size="11">PLC_CPU_A (RUN)</text>
+  <text x="78" y="222" fill="#A1A1AA" font-family="monospace" font-size="10">SCAN: 4.2ms | SYNC</text>
+  <!-- Standby PLC -->
+  <rect x="424" y="176" width="152" height="64" fill="#16161D" stroke="#3F3F46" stroke-width="1.5"/>
+  <circle cx="442" cy="196" r="4" fill="#60A5FA"/>
+  <text x="454" y="200" fill="#FAFAFA" font-family="monospace" font-size="11">PLC_CPU_B (STBY)</text>
+  <text x="438" y="222" fill="#A1A1AA" font-family="monospace" font-size="10">HOT-SWAP READY</text>
+  <!-- Remote IO -->
+  <line x1="140" y1="240" x2="140" y2="268" stroke="#A1A1AA" stroke-width="1.5"/>
+  <line x1="500" y1="240" x2="500" y2="268" stroke="#A1A1AA" stroke-width="1.5"/>
+  <rect x="64" y="268" width="512" height="44" fill="#09090B" stroke="#27272A" stroke-width="1.5"/>
+  <text x="84" y="294" fill="#A1A1AA" font-family="monospace" font-size="11">PROFINET / ETHERNET-IP RING → VALVES · DRIVES · SAFETY IO · HMI</text>
+</svg>
